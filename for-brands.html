@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="/assets/css/variables.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <style>
-    /* /for-brands. Tokens only: docs/design/DESIGN-TOKENS-v16.1.md.
+    /* /for-brands. Tokens only: docs/design/DESIGN-TOKENS-v16.2.md.
        Headings and UI: Inter (--font-heading / --font-primary). All-caps labels and tags: Source Code Pro 500 (--font-mono). */
     /* The header's menu button shows its icon-font ligature text until the font loads; a fixed box keeps it from shifting. */
     #mobileMenuButton { width: 44px; height: 44px; overflow: hidden; }
@@ -55,7 +55,7 @@
     /* ── 1 HERO + LENS ── */
     .hero { background: var(--color-surface-dark); color: var(--color-text-on-dark-2); padding: 64px 0 72px; }
     @media (min-width: 900px) { .hero { padding: 96px 0 96px; } }
-    /* Headings: Inter at v16.1 sizes (DESIGN-TOKENS-v16.1.md § Typeface by Role, § Type Scale).
+    /* Headings: Inter at v16.1 sizes (DESIGN-TOKENS-v16.2.md § Typeface by Role, § Type Scale).
        Display is 48px at every width: v16.1 § Interim Treatments (the token steps down to 40px at 768px and below). */
     .hero h1      { font-family: var(--font-heading); font-weight: 700; font-size: 48px; line-height: 1.1; color: #fff; max-width: 14em; }
     .claim, .rel-close p { font-family: var(--font-heading); font-weight: 700; font-size: var(--text-h2); line-height: 1.25; color: var(--color-heading); }
@@ -198,7 +198,11 @@
     .on-dark :focus-visible, .hero :focus-visible { outline-color: var(--color-focus); }
     .skip { position: absolute; left: -9999px; }
     .skip:focus { left: 16px; top: 8px; z-index: 999; background: #fff; padding: 8px 12px; }
-  </style>
+  
+/* v16.2: Source Code Pro is always upright */
+.tag,
+.tag :is(em, i, cite) { font-style: normal; }
+</style>
   <link rel="stylesheet" href="/assets/css/header.css">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="/assets/img/favicon-v2.png">

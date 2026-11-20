@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-check_brand.py: enforces the locked rules in docs/design/DESIGN-TOKENS-v16.md.
+check_brand.py: enforces the locked rules in docs/design/DESIGN-TOKENS-v16.2.md.
 
-Allowlist, not blocklist: anything not named in v16 fails.
+Allowlist, not blocklist: anything not named in v16.2 fails.
 
   python3 scripts/check_brand.py                  # ratchet: fail on any NEW violation (default; used by build-dist.sh)
   python3 scripts/check_brand.py --strict         # fail on ANY violation (target state)
@@ -13,8 +13,13 @@ Allowlist, not blocklist: anything not named in v16 fails.
                                                   # unless scripts/check_brand.py itself changed since <git-ref>
   python3 scripts/check_brand.py path/to/page.html ...   # check named files only (strict for those files)
 
-Rules (v16 § Enforcement):
-  font-family   a font not on the allowlist (Inter, Merriweather, Source Code Pro, Material Symbols Outlined)
+Rules (v16.2 § Enforcement):
+  font-family   a font not on the allowlist (Inter, Merriweather, Source Code Pro, Material Symbols Outlined);
+                also Inter italic 500 (`1,500`) in a Google Fonts link. Inter 400/600/700 and Merriweather 400/700 italics pass,
+                and Inter 0,500 stays accepted while the v16.2 interim treatment stands
+  mono-italic   v16.2: italic or oblique Source Code Pro. font-style italic/oblique in a rule or inline style that also sets
+                var(--font-mono) or names Source Code Pro; font-style italic/oblique on a Label, Tag, eyebrow, badge or
+                card-meta class; or a Source Code Pro italic in a Google Fonts link or @font-face
   serif-scope   Merriweather outside an editorial article path
   serif-heading a serif on a heading-like selector, anywhere
   font-literal  a font named directly on a page instead of var(--font-*) (only variables.css may name families)
@@ -130,6 +135,14 @@ WEIGHT = re.compile(r"font-weight\s*:\s*(800|900)\b")
 PILL = re.compile(r"border-radius\s*:\s*9{3,4}px")
 LIME_TEXT = re.compile(r"(?:^|[;{\s\"'])color\s*:\s*(#97d600|var\(--color-lime\))", re.I)
 RULEBLOCK = re.compile(r"([^{}]{1,400})\{([^{}]*)\}")
+# v16.2 mono-italic: Source Code Pro is upright only (DESIGN-TOKENS-v16.2.md § Font Tokens)
+ITALIC_STYLE = re.compile(r"font-style\s*:\s*(italic|oblique)\b", re.I)
+MONO_USE = re.compile(r"var\(--font-mono\)|source\s*code\s*pro", re.I)
+MONO_CLASS = re.compile(r"\.[\w-]*(eyebrow|tag|label|badge|meta)(?![\w])", re.I)   # Label, Tag, eyebrow, badge, card-meta classes
+INLINE_STYLE = re.compile(r"style\s*=\s*\"([^\"]*)\"", re.I)
+GF_SCP_ITALIC = re.compile(r"family=Source\+Code\+Pro:[^&\"'\s)]*\bital\b", re.I)
+GF_INTER_I500 = re.compile(r"family=Inter:[^&\"'\s)]*\b1,500\b", re.I)
+FONTFACE_BLOCK = re.compile(r"@font-face\s*\{[^}]*\}", re.I)
 HEADINGISH = re.compile(r"(h[1-6]\b|title|head|claim|display|lede|dek|stat|numeral|pullquote|label|eyebrow|-n\b)", re.I)
 SERIFISH = re.compile(r"merriweather|var\(--font-(editorial|prose|body|serif)\)|(?<!sans-)\bserif\b", re.I)
 
@@ -217,6 +230,23 @@ def scan(path, text):
                 f = norm_family(fam)
                 if f and f not in FONTS_ALLOWED:
                     add("font-family", m.start(), fam.strip())
+    for m in GF_INTER_I500.finditer(text):
+        add("font-family", m.start(), "Inter italic 500 (1,500) is not on the allowlist")
+    # mono-italic (v16.2)
+    for m in GF_SCP_ITALIC.finditer(text):
+        add("mono-italic", m.start(), "Source Code Pro italic in a Google Fonts link")
+    for m in FONTFACE_BLOCK.finditer(text):
+        if re.search(r"source\s*code\s*pro", m.group(0), re.I) and ITALIC_STYLE.search(m.group(0)):
+            add("mono-italic", m.start(), "Source Code Pro italic @font-face")
+    for m in RULEBLOCK.finditer(text):
+        sel, body = m.group(1).strip().split("\n")[-1], m.group(2)
+        if sel.lstrip().startswith("@font-face") or not ITALIC_STYLE.search(body):
+            continue
+        if MONO_USE.search(body) or MONO_CLASS.search(sel):
+            add("mono-italic", m.start(), sel.strip())
+    for m in INLINE_STYLE.finditer(text):
+        if ITALIC_STYLE.search(m.group(1)) and MONO_USE.search(m.group(1)):
+            add("mono-italic", m.start(), "inline style: italic Source Code Pro")
     if not rel.startswith(SERIF_ARTICLE_PATHS) and not is_vars:
         for m in re.finditer(r"merriweather|--font-(editorial|prose)\b", text, re.I):
             add("serif-scope", m.start(), m.group(0))
@@ -373,7 +403,7 @@ def main():
         for r, n in sorted(by_rule.items(), key=lambda x: (-x[1], x[0])):
             print(f"  {r:14} {n}")
     if new and "--report" not in flags:
-        print("\nFAILED: new violations of DESIGN-TOKENS-v16 (above). Use a token from docs/design/DESIGN-TOKENS-v16.md.")
+        print("\nFAILED: new violations of DESIGN-TOKENS-v16.2 (above). Use a token from docs/design/DESIGN-TOKENS-v16.2.md.")
         for f, r, n, a in new:
             print(f"  {f}: {r} {n} (baseline {a})")
         return 1

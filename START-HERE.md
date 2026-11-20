@@ -2,7 +2,7 @@
 
 *Updated 2026-10-31 (sweep). Delete an item when it is resolved.*
 
-Design rules: DESIGN-TOKENS-v16.1.md. Open design questions for James live in docs/design/v15-session-2/JAMES-OPEN-ITEMS.md.
+Design rules: DESIGN-TOKENS-v16.2.md. Open design questions for James live in docs/design/v15-session-2/JAMES-OPEN-ITEMS.md.
 
 ## For Justin
 - **v16 install, to finish (2026-10-27):** CODEOWNERS and James's GitHub review: Deferred until after the v16.1 level-set (DESIGN-TOKENS-v16.1.md § Enforcement, item 3). Do the GitHub and Cloudflare steps in the install brief's Part E; check the first Cloudflare build log shows the brand check printing OK (or a SKIPPED warning, which means Python is missing).
@@ -26,6 +26,6 @@ Design rules: DESIGN-TOKENS-v16.1.md. Open design questions for James live in do
 - **Release date, dateline, launch date** are open.
 - **URL:** `partners/smartnews` (default on ungate, via `git mv`) vs `/smartnews` with a redirect.
 - **Template:** should this become the reusable "partner announcement" template? Recommendation: after the second partner.
-- **Brand guide:** resolved. `ATLAS-BRAND-GUIDE-v5.1.md` and `DESIGN-TOKENS-v16.1.md` live in `docs/design/`; earlier versions (v3, v4, v14, v15) are in `docs/design/archive/`.
+- **Brand guide:** resolved. `ATLAS-BRAND-GUIDE-v5.2.md`, `DESIGN-TOKENS-v16.2.md` and `ATLAS-EDITORIAL-STYLE-v1.md` live in `docs/design/`; earlier versions (v3, v4, v14, v15, v16.1 tokens, v5.1 brand guide) are in `docs/design/archive/`.
 - **Before ungating:** deploy the Apps Script, submit one real test application and confirm the row lands in the Sheet (the form posts with `no-cors` and shows success even when the endpoint is broken).
 - **For James:** twelve items in `docs/briefs/smartnews/REVIEW-NOTES-JAMES.md`, including error-text contrast (4.3:1) and the header search field at 390 px.
