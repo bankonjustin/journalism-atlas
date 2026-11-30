@@ -2,7 +2,8 @@
 
 *Project: Independent Journalism Atlas (journalismatlas.com)*
 *Owner: Justin (product, structure, copy, build) | Design rules: locked in docs/design/DESIGN-TOKENS-v16.2.md, owned by James (james@journalismatlas.com)*
-*Last updated: October 31, 2026 (N&N preview row; design tokens v16, brand guide v5)*
+
+*Last updated: November 20, 2026 (design references: tokens v16.2, brand guide v5.2, editorial style v1; earlier: N&N preview row)*
 
 **Read at session start:** This file + `WORKFLOW.md` (decision authority, "done" definition, Chat→Code handoff protocol, deploy process).
 
