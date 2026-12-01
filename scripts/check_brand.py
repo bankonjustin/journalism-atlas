@@ -59,7 +59,7 @@ EXCLUDED = (
     # Internal mock of a Google Form (uses Roboto to match Google Forms)
     "atlas-portal/google-form-template.html",
 )
-SERIF_ARTICLE_PATHS = ("watershed/",)   # editorial articles: watershed/ and long-form report template pages (v16 § Exceptions)
+SERIF_ARTICLE_PATHS = ("watershed/", "preview/creator-election-accf6f68/")   # editorial articles: watershed/, the Collab Button essay while it sits at its gated preview path (added Dec 1 2026, Justin; add research/collab-button-election/ at the public apply) and long-form report template pages (v16 § Exceptions)
 # add the long-form report path here when the first report page is built (v16 § Exceptions)
 PALETTE = {
     # Tier 1
