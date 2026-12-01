@@ -7,17 +7,20 @@
 Design rules: DESIGN-TOKENS-v16.3.md. Open design questions for James live in docs/design/v15-session-2/JAMES-OPEN-ITEMS.md.
 
 ## v16.3 rollout: what's open (added 2026-11-30)
-- **36 public pages still fail `shared-chrome`** (11 load neither `header.js` nor `footer.js`, 25 build their own footer). They sit in the baseline. List and reasons: `docs/briefs/V163-WORKING-INVENTORY.md` section 5.
-- **`--touch-target-min` (44px)** is only in the tokens' prose; ask James to carry it in a CSS block in v16.4 (`check_brand.py` checks it as a named extra).
-- **`font-load` carve-out** for the three local-only fallback `@font-face` rules in `variables.css` is provisional, pending James.
+v16.3 shipped to production Nov 30 (commits `04da7ec`, `dcaa103`; `main` auto-deploys). Owner in brackets. Record: `DECISIONS-MADE-V163.md`, `LEAVE-OFF-LOG.md` (private repo).
+- **Nav gap at 1280px [James]:** tokens ask 48px between search and first link; only about 16px fits at 1280 to 1330px (16px ships; 48px overflows the container by 26px). Moving the breakpoint to about 1340px would give 48px but contradicts "below 1280px". Detail: `DECISIONS-MADE-V163.md`, render check item 2.
+- **`PROJECT-INSTRUCTIONS-v4.3.md` never sent [James]:** named in his outline, not among the five files received. The project instructions on file may not match v16.3.
+- **36 public pages still fail `shared-chrome` [its own project]** (11 load neither `header.js` nor `footer.js`, 25 build their own footer). They sit in the baseline. List and reasons: `docs/briefs/V163-WORKING-INVENTORY.md` section 5.
+- **`--touch-target-min` (44px)** is only in the tokens' prose [James]: ask him to carry it in a CSS block in v16.4 (`check_brand.py` checks it as a named extra).
+- **`font-load` carve-out** for the three local-only fallback `@font-face` rules in `variables.css` is provisional [James]: pending his own exception.
 - **`watershed/` redefines four colours inline** (`--color-text #303036`, `--color-text-secondary #5e5e64`, `--color-text-on-dark-2` and `--color-border #c6c6cd`); `var-drift` only checks `variables.css`.
-- **`ATLAS-EDITORIAL-STYLE-v1.md`** still names v16.2 / v5.2 in six places.
-- **Footer logo** `Atlas_logo_lockup_stacked_wht_web.svg` is a stand-in copy; the real asset is James's.
-- **Pulse share card:** fixed Nov 30 (gap 36px -> `--space-lg`, footer URL shortened): the W48 card is 1028px of content and carries its evidence line; the no-clipping rule stays as fallback. For v17: (a) decide whether the card's 96/38/34/26/24px sizes become a defined export scale instead of an interim allowance; (b) the clip rule ignores the 84px bottom padding, so the footer sits ~52px from the bottom edge, not 84px; consider measuring against 1080 minus padding.
-- **Farhi draft:** the in-page password gate is client-side (password visible in the source); it is not real protection.
-- **N&N report header** now follows the shared header alignment (it loads the shared `header.css`/`header.js`).
+- **`ATLAS-EDITORIAL-STYLE-v1.md` [James/Justin]** still names v16.2 / v5.2 in six places.
+- **Footer logo** `Atlas_logo_lockup_stacked_wht_web.svg` is a stand-in copy [James owes the real file].
+- **Pulse share card [James, v17]:** fixed Nov 30 (gap 36px -> `--space-lg`, footer URL shortened): the W48 card is 1028px of content and carries its evidence line; the no-clipping rule stays as fallback. For v17: (a) decide whether the card's 96/38/34/26/24px sizes become a defined export scale instead of an interim allowance; (b) the clip rule ignores the 84px bottom padding, so the footer sits ~52px from the bottom edge, not 84px; consider measuring against 1080 minus padding.
+- **Farhi draft [Justin]:** the in-page password gate is client-side (password visible in the source); it is not real protection. The page is live at its unguessable URL and its design changed Nov 30: whoever has that URL now sees the redesigned page.
+- **N&N report header [James]:** the exceptions register says "its own header and footer", but the report now follows the shared header alignment (it loads the shared `header.css`/`header.js`).
 - **v17 items** the tokens defer: category-colour beat tags, the share-card spec, a callout/quote-bar component, a dark-mode decision.
-- **Nine pages not converted to the container:** `partners/nj-lab.html`, `partners/njlab.html` (no `components.css`), `watershed/*` (editorial column), and the 36 pages above; all baselined.
+- **Nine pages not converted to the container [its own project; `partners/nj-lab.html` / `njlab.html` need `components.css` first]:** `partners/nj-lab.html`, `partners/njlab.html` (no `components.css`), `watershed/*` (editorial column), and the 36 pages above; all baselined.
 
 ## For Justin
 - **v16 install, to finish (2026-10-27):** CODEOWNERS and James's GitHub review: Deferred until after the v16.1 level-set (DESIGN-TOKENS-v16.3.md § Enforcement, item 3). Do the GitHub and Cloudflare steps in the install brief's Part E; check the first Cloudflare build log shows the brand check printing OK (or a SKIPPED warning, which means Python is missing).
