@@ -19,13 +19,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap');
 
 /* ── MAX-WIDTH SYSTEM ─────────────────────────────────────── */
-.page-wrap {
-  max-width: 1440px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 24px;
-  padding-right: 24px;
-}
+/* v16.3: the old .page-wrap (1440px, 24px padding) is gone; sections run edge to edge and carry an inner .container */
 
 :root {
   --acid: #ceff00;
@@ -96,7 +90,7 @@ body { background: var(--page-bg); color: var(--text-primary); font-family: 'Int
 .stat-so-what { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-secondary); font-weight: 400; letter-spacing: 0.04em; line-height: 1.6; margin-top: 6px; font-style: italic; }
 
 /* ── SECTION SHELL ────────────────────────────────────────── */
-.section { padding: 52px 40px; border-bottom: 1px solid var(--border); background: var(--page-bg); }
+.section { padding: 52px 0; border-bottom: 1px solid var(--border); background: var(--page-bg); }
 .section.on-white { background: var(--card-bg); }
 .section-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 32px; }
 .section-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-muted); letter-spacing: 0.1em; flex-shrink: 0; }
@@ -256,7 +250,6 @@ body { background: var(--page-bg); color: var(--text-primary); font-family: 'Int
   .hero-right { height: 320px; }
   .method-steps { grid-template-columns: minmax(0, 1fr); }
   .method-step { border-right: none; border-bottom: 1px solid var(--border); }
-  .section, .db-section { padding-left: 16px; padding-right: 16px; }
   .section-header { flex-wrap: wrap; }
   .section-meta { margin-left: 0; }
   .header-cta { max-width: 100%; white-space: normal; }
@@ -273,6 +266,7 @@ body { background: var(--page-bg); color: var(--text-primary); font-family: 'Int
 <div class="page-wrap">
 
 <!-- ── PAGE HEADER ────────────────────────────────────────── -->
+<div class="container">
 <header class="header">
   <div class="header-left">
     <span class="badge badge-atlas">Independent Journalism Atlas</span>
@@ -341,8 +335,11 @@ body { background: var(--page-bg); color: var(--text-primary); font-family: 'Int
   </div>
 </div>
 
+</div><!-- /.container (header, hero, stat strip) -->
+
 <!-- ── DISTRIBUTION MODULE ──────────────────────────────────── -->
 <section class="section on-white" id="distribution" style="display:none">
+<div class="container">
   <div class="section-header" style="margin-bottom:16px;">
     <span class="section-num">◉</span>
     <h2 class="section-title">Follower Distribution</h2>
@@ -350,11 +347,13 @@ body { background: var(--page-bg); color: var(--text-primary); font-family: 'Int
   </div>
   <p class="section-subtitle" id="distribution-callout" style="margin-bottom:24px;"></p>
   <div id="distribution-chart"></div>
+</div>
 </section>
 
 
 <!-- ── SECTION 01: CLUSTER MAP ────────────────────────────── -->
 <section class="section" id="clusters">
+<div class="container">
   <div class="section-header">
     <span class="section-num">01</span>
     <h2 class="section-title">Beat Cluster Map</h2>
@@ -364,10 +363,12 @@ body { background: var(--page-bg); color: var(--text-primary); font-family: 'Int
   <div class="cluster-grid" id="cluster-grid">
     <!-- rendered by JS -->
   </div>
+</div>
 </section>
 
 <!-- ── METHODOLOGY BAND ──────────────────────────────────── -->
 <section class="section on-white" id="methodology">
+<div class="container">
   <div class="section-header" style="margin-bottom:16px;">
     <span class="section-num" style="visibility:hidden">—</span>
     <h2 class="section-title">How Atlas Verifies</h2>
@@ -415,10 +416,12 @@ body { background: var(--page-bg); color: var(--text-primary); font-family: 'Int
       </div>
     </div>
   </div>
+</div>
 </section>
 
 <!-- ── SECTION 02: CREATOR INDEX ──────────────────────────── -->
 <section class="section" id="index">
+<div class="container">
   <div class="section-header">
     <span class="section-num">02</span>
     <h2 class="section-title">Creator Index</h2>
@@ -481,10 +484,12 @@ body { background: var(--page-bg); color: var(--text-primary); font-family: 'Int
   <div class="creator-list" id="creator-list">
     <!-- rendered by JS -->
   </div>
+</div>
 </section>
 
 <!-- ── SECTION 03: COVERAGE GAPS + SUGGEST ──────────────── -->
 <section class="section" id="coverage">
+<div class="container">
   <div class="section-header">
     <span class="section-num">03</span>
     <h2 class="section-title">Where We're Thin</h2>
@@ -498,15 +503,18 @@ body { background: var(--page-bg); color: var(--text-primary); font-family: 'Int
     <p class="section-subtitle">Know a creator, a community, or a Bluesky starter pack we should be looking at? Every suggestion goes through the same human review as every other entry in the database — we don't auto-add.</p>
     <a href="mailto:justin&#64;journalismatlas.com" class="header-cta btn btn--primary" style="display:inline-block;text-decoration:none;">Suggest a creator or flag a correction →</a>
   </div>
+</div>
 </section>
 
 <!-- ── PARTNER CTA ──────────────────────────────────────── -->
 <section class="section on-dark" id="partner" style="background: #080810; border-bottom: none;">
+<div class="container">
   <div style="max-width: 640px;">
     <h2 class="partner-headline">Building on the open web?</h2>
     <p class="partner-sub">If you're building a publishing platform, feed aggregator, or reader tool on AT Protocol — this map is for you. Atlas is available for partnership and data licensing. And if you're on the comms or research side, that door's open too.</p>
     <a href="mailto:justin&#64;journalismatlas.com" class="btn btn--primary">Get in touch →</a> <a href="https://journalismatlas.com/for-brands" class="btn btn--secondary" style="margin-left:12px;">For brands →</a>
   </div>
+</div>
 </section>
 
 </div><!-- /.page-wrap -->

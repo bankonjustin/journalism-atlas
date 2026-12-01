@@ -5,24 +5,14 @@
    ===================================================== */
 
 (function () {
-    // Source Code Pro is scoped to the footer only for now — every other
-    // hardcoded 'JetBrains Mono' declaration on the site is untouched.
-    // Match the 400 request specifically: header.js also loads Source Code Pro (500).
-    if (!document.querySelector('link[href*="Source+Code+Pro:wght@400"]')) {
-        var monoLink = document.createElement('link');
-        monoLink.rel = 'stylesheet';
-        monoLink.href = 'https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400&display=swap';
-        document.head.appendChild(monoLink);
-    }
-
     var email = ['hell', 'o', '@journalism', 'atlas.com'].join('');
 
     var html = [
         '<footer class="site-footer on-dark">',
-        '  <div class="footer-inner">',
+        '  <div class="footer-inner container">',
         '    <div class="footer-top">',
         '      <div class="footer-brand">',
-        '        <img src="/assets/images/logos/Journalism_Atlas_wordmark_stacked_white.svg" alt="Independent Journalism Atlas" class="footer-wordmark">',
+        '        <img src="/assets/images/logos/Atlas_logo_lockup_stacked_wht_web.svg" alt="The Independent Journalism Atlas" class="footer-wordmark">',
         '        <p class="footer-tagline">Independent journalism is moving. We\'re following it.</p>',
         '      </div>',
         '      <div class="footer-col">',
@@ -42,6 +32,7 @@
         '          <li><a href="/how-we-did-this">How We Did This</a></li>',
         '          <li><a href="/research">Research &amp; Writing</a></li>',
         '          <li><a href="/advisory">Advisory Boards</a></li>',
+        '          <li><a href="/partners">Partners</a></li>',
         '        </ul>',
         '      </div>',
         '      <div class="footer-col">',
@@ -54,7 +45,7 @@
         '      </div>',
         '    </div>',
         '    <div class="footer-bottom">',
-        '      <span class="footer-copy">© 2026 Independent Journalism Atlas</span>',
+        '      <span class="footer-copy">© 2026 TIJA LLC</span>',
         '      <div class="footer-legal">',
         '        <a href="/privacy">Privacy</a>',
         '        <a href="/terms">Terms</a>',

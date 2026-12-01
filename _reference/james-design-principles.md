@@ -1,6 +1,6 @@
 # James Design Principles
 
-> Where a value here conflicts with DESIGN-TOKENS-v16.2.md, v16.2 wins.
+> Where a value here conflicts with DESIGN-TOKENS-v16.3.md, v16.3 wins.
 *James Bareham / Happicamp — Web Design Principles for Journalism Atlas*
 *Source: james-design-principles.pdf*
 

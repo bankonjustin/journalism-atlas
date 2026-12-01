@@ -70,11 +70,11 @@
         }
 
         /* ── ABOUT PAGE SECTIONS ── */
-        .about-section { padding: 80px 40px; }
+        .about-section { padding: 80px 0; }
         .about-section--gray { background: var(--color-bg); }
         .about-section--white { background: #fff; }
 
-        .about-inner { max-width: 1100px; margin: 0 auto; }
+        /* v16.3: .about-inner carries .container */
 
         .about-eyebrow {
             font-family: 'DM Mono', monospace;
@@ -99,7 +99,7 @@
             font-size: 18px;
             color: #555;
             line-height: 1.6;
-            max-width: 700px;
+            max-width: var(--measure-text);
             margin-bottom: 48px;
         }
 
@@ -424,7 +424,7 @@
 
         /* ── MOBILE ── */
         @media (max-width: 767px) {
-            .about-section { padding: 48px 20px; }
+            .about-section { padding: 48px 0; }
             .about-section-title { font-size: 28px; }
             .pillars-grid { grid-template-columns: 1fr; }
             .projects-grid { grid-template-columns: 1fr; }
@@ -455,7 +455,7 @@
 
 <!-- ══ SECTION 1: OVERVIEW ══ -->
 <section id="overview" class="about-section about-section--white">
-  <div class="about-inner">
+  <div class="about-inner container">
     <div class="about-eyebrow">The Independent Journalism Atlas</div>
     <h1 class="about-section-title">About This Project</h1>
 
@@ -516,7 +516,7 @@
 
 <!-- ══ SECTION 2: WHO WE ARE ══ -->
 <section id="who-we-are" class="about-section about-section--gray">
-  <div class="about-inner">
+  <div class="about-inner container">
     <div class="about-eyebrow">The team</div>
     <h2 class="about-section-title">Who We Are</h2>
     <p class="about-section-sub">The team and a network of collaborators building infrastructure for the future of journalism.</p>
@@ -579,7 +579,7 @@
 
 <!-- ══ SECTION 3: METHODOLOGY ══ -->
 <section id="methodology" class="about-section about-section--white">
-  <div class="about-inner">
+  <div class="about-inner container">
     <div class="about-eyebrow">Living Methodology — Version 1.0</div>
     <h2 class="about-section-title">How We Built This</h2>
 
@@ -640,7 +640,7 @@
 
 <!-- ══ SECTION 4: ADVISORY BOARDS ══ -->
 <section id="advisory" class="about-section about-section--gray">
-  <div class="about-inner">
+  <div class="about-inner container">
     <div class="about-eyebrow">Governance</div>
     <h2 class="about-section-title">Advisory Boards</h2>
     <p class="about-section-sub">Building governance structures that center the voices of creators and trust experts. Our advisory boards ensure that the people most affected by our work have real input into how we develop standards, partnerships, and tools.</p>
@@ -702,7 +702,7 @@
 
 <!-- ══ SECTION 5: RESEARCH ══ -->
 <section id="research" class="about-section about-section--white">
-  <div class="about-inner">
+  <div class="about-inner container">
     <div class="about-eyebrow">Research &amp; Writing</div>
     <h2 class="about-section-title">What We're Publishing</h2>
     <p class="about-section-sub">Original analysis of the independent journalism ecosystem — produced with researchers, journalism organizations, and partner institutions.</p>

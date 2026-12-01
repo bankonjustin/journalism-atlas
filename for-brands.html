@@ -25,15 +25,13 @@
   <link rel="stylesheet" href="/assets/css/variables.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <style>
-    /* /for-brands. Tokens only: docs/design/DESIGN-TOKENS-v16.2.md.
+    /* /for-brands. Tokens only: docs/design/DESIGN-TOKENS-v16.3.md.
        Headings and UI: Inter (--font-heading / --font-primary). All-caps labels and tags: Source Code Pro 500 (--font-mono). */
     /* The header's menu button shows its icon-font ligature text until the font loads; a fixed box keeps it from shifting. */
     #mobileMenuButton { width: 44px; height: 44px; overflow: hidden; }
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; font-family: var(--font-primary); font-size: 16px; line-height: 1.6; color: var(--color-text); background: var(--color-bg); }
-    .wrap { max-width: 1440px; margin: 0 auto; padding: 0 16px; }
     .col { max-width: 680px; }
-    @media (min-width: 768px) { .wrap { padding: 0 32px; } }
     h1, h2, h3, p { margin: 0; }
     section { padding: 64px 0; }
     @media (min-width: 900px) { section { padding: 96px 0; } }
@@ -55,7 +53,7 @@
     /* ── 1 HERO + LENS ── */
     .hero { background: var(--color-surface-dark); color: var(--color-text-on-dark-2); padding: 64px 0 72px; }
     @media (min-width: 900px) { .hero { padding: 96px 0 96px; } }
-    /* Headings: Inter at v16.1 sizes (DESIGN-TOKENS-v16.2.md § Typeface by Role, § Type Scale).
+    /* Headings: Inter at v16.1 sizes (DESIGN-TOKENS-v16.3.md § Typeface by Role, § Type Scale).
        Display is 48px at every width: v16.1 § Interim Treatments (the token steps down to 40px at 768px and below). */
     .hero h1      { font-family: var(--font-heading); font-weight: 700; font-size: 48px; line-height: 1.1; color: #fff; max-width: 14em; }
     .claim, .rel-close p { font-family: var(--font-heading); font-weight: 700; font-size: var(--text-h2); line-height: 1.25; color: var(--color-heading); }
@@ -67,7 +65,7 @@
     .shift-grid h3, .rel-grid h3, .turn h3, .confirm h3 { font-family: var(--font-heading); font-weight: 600; font-size: var(--text-h3); line-height: 1.3; color: var(--color-heading); margin-bottom: 12px; }
     .ladder h3    { font-family: var(--font-heading); font-weight: 600; font-size: var(--text-h3); line-height: 1.3; color: var(--color-heading); }
     .turn-n       { font-family: var(--font-heading); font-weight: 700; font-size: 48px; line-height: 1.1; color: var(--color-heading); font-variant-numeric: tabular-nums; }
-    .hero .dek { margin-top: 28px; max-width: 700px; font-size: 18px; line-height: 1.6; color: var(--color-text-on-dark-2); }
+    .hero .dek { margin-top: 28px; max-width: var(--measure-text); font-size: 18px; line-height: 1.6; color: var(--color-text-on-dark-2); }
     .hero .dek a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
     .hero .dek a:hover { color: var(--color-acid); }
 
@@ -216,7 +214,7 @@
 
 <!-- ═══ 1 HERO + ISSUE LENS ═══ -->
 <section class="hero on-dark" aria-labelledby="hero-h">
-  <div class="wrap">
+  <div class="container">
     <h1 id="hero-h">Trust Moved. Here's the Map</h1>
     <!-- SOFT: dek copy pending Justin. Every number is live/baked: count and date from site-stats.json at build. -->
     <p class="dek">One in five Americans now get news from individual journalists, not institutions. Local newsrooms keep closing. AI answers summarize the web without sending anyone to it. The people your stakeholders believe have scattered across newsletters, video, podcasts and open protocols. The Atlas tracks <span class="live">{{CREATOR_COUNT}}</span> of them, verified by hand, and reads what they publish every week. <a href="#shift">The evidence</a></p>
@@ -259,7 +257,7 @@
 
 <!-- ═══ 2 THE SHIFT ═══ -->
 <section id="shift" aria-labelledby="shift-h">
-  <div class="wrap">
+  <div class="container">
     <h2 class="claim" id="shift-h">Your Stakeholders Follow People Now, Not Mastheads</h2>
     <div class="shift-grid">
       <!-- SOFT: all three panels are draft copy. Figures need primary-source links verified in Phase 3. -->
@@ -285,7 +283,7 @@
 
 <!-- ═══ 3 NOT INFLUENCERS ═══ -->
 <section class="light" style="padding-top:0" aria-labelledby="inf-h">
-  <div class="wrap">
+  <div class="container">
     <h2 class="claim" id="inf-h">Creator Journalists Are Not Influencers</h2>
     <p class="lede">A bad brand deal costs an influencer one awkward post. It costs a creator journalist their entire business, which makes them far more selective, and far more valuable when they say yes.</p>
     <div class="contrast">
@@ -319,7 +317,7 @@
 
 <!-- ═══ 4 THREE RELATIONSHIPS ═══ -->
 <section class="rel light" aria-labelledby="rel-h">
-  <div class="wrap">
+  <div class="container">
     <h2 class="claim" id="rel-h">Three Ways a Brand Meets a Creator Journalist</h2>
     <div class="rel-grid">
       <div>
@@ -347,7 +345,7 @@
 
 <!-- ═══ 5 THE WORK ═══ -->
 <section class="light" aria-labelledby="work-h">
-  <div class="wrap">
+  <div class="container">
     <h2 class="claim" id="work-h">What We Do, From Free to Hands-On</h2>
     <!-- SOFT: "Field Briefs" is the recommended name for the paid service, pending Justin. No prices. -->
     <ul class="ladder">
@@ -369,7 +367,7 @@
 <!-- ═══ 6 OUR STANDARDS (SOFT: hidden until Justin approves) ═══ -->
 <!-- SOFT: whole section is draft. Set ATLAS_FLAGS.standards = true in the script below after sign-off on commitments and signers. -->
 <section class="std on-dark" data-gate="standards" hidden aria-labelledby="std-h">
-  <div class="wrap">
+  <div class="container">
     <h2 class="claim" id="std-h">What We Will and Won't Do</h2>
     <div class="std-grid">
       <div>
@@ -395,7 +393,7 @@
 
 <!-- ═══ 7 THE ATLAS UNDERNEATH ═══ -->
 <section class="light" aria-labelledby="under-h">
-  <div class="wrap">
+  <div class="container">
     <h2 class="claim" id="under-h">The Atlas Underneath</h2>
     <div class="under-grid">
       <div>
@@ -432,7 +430,7 @@
 <!-- #build-brief and #capture-form both land here (linked from other pages and emails). -->
 <section class="intake light" id="build-brief" aria-labelledby="intake-h">
   <span id="capture-form"></span>
-  <div class="wrap">
+  <div class="container">
     <h2 class="claim" id="intake-h">What Are You Tracking?</h2>
     <p class="lede">Tell us the issue. We'll build a first look by hand and reply within one business day.</p>
 

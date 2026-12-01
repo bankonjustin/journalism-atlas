@@ -96,7 +96,7 @@
   --color-button-outline-on-dark: var(--gray-neutral-4);   /* button outline on dark, step 4 */
   --color-button-2-outline:       var(--gray-neutral-6);   /* secondary button outline on light, step 6 */
   --color-on-error:       #ffffff;   /* text on an error fill */
-  --color-display-dark:   #ffbc00;              /* dark-mode display accent (v12 Tier 5) */
+  --color-display-dark:   #ffbc00;              /* dark-surface display accent (v12 Tier 5), not a dark-mode color */
 
   /* =========================================
      LIGHT MODE — Semantic Color Assignments
@@ -232,7 +232,12 @@
   --space-lg:   24px;
   --space-xl:   32px;   /* v7: tightened from 40px */
   --space-2xl:  48px;   /* v7: tightened from 64px */
-  --space-3xl:  64px;   /* kept for backward compat — not in v7 scale */
+  --space-3xl:  96px;   /* v16.3: tokens value (was 64px) */
+
+  /* v16.3 layout container (DESIGN-TOKENS-v16.3.md § Layout Container) */
+  --container-max: 1440px;
+  --container-pad: var(--space-2xl);      /* 48px at 768px and wider */
+  --measure-text:  680px;                 /* the text column */
 
   /* Legacy aliases */
   --spacing-xs: 4px;
@@ -282,8 +287,8 @@
      Required on all interactive elements (accessibility).
      Never remove focus styles.
      ========================================= */
-  --focus-ring-light:  2px solid #97d600;
-  --focus-ring-dark:   2px solid var(--color-acid);
+  --focus-ring-light:  2px solid #5d7400;   /* v16.3: literal, matches the tokens (was Lime) */
+  --focus-ring-dark:   2px solid #97d600;   /* v16.3: literal, matches the tokens (was Acid) */
   --focus-ring-offset: 2px;
 
 
@@ -308,25 +313,20 @@
   /* =========================================
      TOUCH / MOBILE
      ========================================= */
-  --touch-target-min:       48px;
+  --touch-target-min:       44px;   /* v16.3: 44px (was 48px) */
   --mobile-edge-margin:     16px;
   --safe-area-inset-top:    env(safe-area-inset-top);
   --safe-area-inset-bottom: env(safe-area-inset-bottom);
 }
 
-/* v16.2: never synthesize italics. DESIGN-TOKENS-v16.2.md § Font Tokens */
+/* v16.2: never synthesize italics. DESIGN-TOKENS-v16.3.md § Font Tokens */
 html { font-synthesis: weight; }
 
 
 /* =============================================
-   MOBILE OVERRIDES — 768px and below
+   v16.3: one layout breakpoint, 768px. Side padding is the only thing that changes there.
+   No --text-* variable changes by screen width (the old 768px heading step-down is retired).
    ============================================= */
-@media (max-width: 768px) {
-  :root {
-    --text-display: 40px;   /* stepped down from 48px desktop */
-    --text-h1:      30px;   /* stepped down from 36px desktop */
-    --text-h2:      24px;   /* stepped down from 28px desktop */
-    --text-h3:      18px;   /* stepped down from 20px desktop */
-    /* Body (16px), Small (13px), Micro (11px): same as desktop */
-  }
+@media (max-width: 767px) {
+  :root { --container-pad: var(--space-md); }   /* 16px below 768px */
 }

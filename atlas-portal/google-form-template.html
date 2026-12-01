@@ -5,187 +5,32 @@
     <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Google Form Template - Atlas Creator Photo Collection</title>
+    <link rel="stylesheet" href="/assets/css/variables.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Roboto', Arial, sans-serif;
-            background-color: #f0f0f0;
-            padding: 2rem;
-            line-height: 1.6;
-        }
-
-        .container {
-            max-width: 700px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 8px;
-            padding: 0;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-
-        .form-header {
-            background-color: #673ab7;
-            color: white;
-            padding: 2rem;
-            border-radius: 8px 8px 0 0;
-        }
-
-        .form-header h1 {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-            font-weight: 400;
-        }
-
-        .form-header p {
-            opacity: 0.9;
-            font-size: 0.95rem;
-        }
-
-        .form-body {
-            padding: 2rem;
-        }
-
-        .form-field {
-            margin-bottom: 2rem;
-            padding-bottom: 2rem;
-            border-bottom: 1px solid #e0e0e0;
-        }
-
-        .form-field:last-child {
-            border-bottom: none;
-        }
-
-        .field-label {
-            font-size: 1rem;
-            margin-bottom: 0.5rem;
-            color: #202124;
-            font-weight: 400;
-        }
-
-        .field-required {
-            color: #d93025;
-            margin-left: 0.25rem;
-        }
-
-        .field-description {
-            font-size: 0.875rem;
-            color: #5f6368;
-            margin-top: 0.25rem;
-            margin-bottom: 1rem;
-        }
-
-        input[type="text"],
-        input[type="email"] {
-            width: 100%;
-            padding: 0.75rem;
-            border: none;
-            border-bottom: 1px solid #dadce0;
-            font-size: 1rem;
-            font-family: 'Roboto', Arial, sans-serif;
-            transition: border-color 0.2s;
-        }
-
-        input[type="text"]:focus,
-        input[type="email"]:focus {
-            outline: none;
-            border-bottom: 2px solid #673ab7;
-        }
-
-        .file-upload-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.625rem 1.5rem;
-            background-color: #673ab7;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            font-size: 0.875rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: background-color 0.2s;
-        }
-
-        .file-upload-button:hover {
-            background-color: #5e35b1;
-        }
-
-        .file-info {
-            margin-top: 1rem;
-            font-size: 0.875rem;
-            color: #5f6368;
-        }
-
-        .submit-button {
-            display: inline-block;
-            padding: 0.75rem 2rem;
-            background-color: #673ab7;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            font-size: 1rem;
-            font-weight: 500;
-            cursor: pointer;
-            margin-top: 1rem;
-            transition: background-color 0.2s;
-        }
-
-        .submit-button:hover {
-            background-color: #5e35b1;
-        }
-
-        .note-box {
-            background-color: #f8f9fa;
-            border-left: 4px solid #673ab7;
-            padding: 1rem;
-            margin: 2rem 0;
-            border-radius: 4px;
-        }
-
-        .note-box h3 {
-            font-size: 1rem;
-            margin-bottom: 0.5rem;
-            color: #202124;
-        }
-
-        .note-box p {
-            font-size: 0.875rem;
-            color: #5f6368;
-            margin: 0;
-        }
-
-        .instruction {
-            background-color: #fff3cd;
-            border: 1px solid #ffc107;
-            padding: 1rem;
-            margin-bottom: 2rem;
-            border-radius: 4px;
-        }
-
-        .instruction h3 {
-            font-size: 0.95rem;
-            color: #856404;
-            margin-bottom: 0.5rem;
-        }
-
-        .instruction p {
-            font-size: 0.875rem;
-            color: #856404;
-            margin: 0;
-        }
-
-        code {
-            background-color: #f1f3f4;
-            padding: 0.125rem 0.375rem;
-            border-radius: 3px;
-            font-family: 'Courier New', monospace;
-            font-size: 0.875rem;
-        }
+        /* v16.3: this mock-up lost its Roboto exception (atlas-portal is not password-protected). It follows every rule:
+           Atlas type, role colors, 6px radii, the shared container, header and footer. It still lists the fields to recreate in Google Forms. */
+        body { font-family: var(--font-primary); background: var(--color-bg); color: var(--color-text); font-size: var(--text-body); line-height: 1.6; margin: 0; }
+        main { padding-block: var(--space-xl) var(--space-2xl); }
+        .form-card { max-width: var(--measure-text); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 6px; }
+        .form-header { background: var(--color-surface-dark); color: #ffffff; padding: var(--space-xl); border-radius: 6px 6px 0 0; }
+        .form-header h1 { font-size: var(--text-h1); line-height: 1.2; font-weight: 700; margin: 0 0 var(--space-sm); color: #ffffff; }
+        .form-header p { font-size: var(--text-body); margin: 0; color: var(--color-text-on-dark-2); }
+        .form-body { padding: var(--space-xl); }
+        .form-field { margin-bottom: var(--space-xl); padding-bottom: var(--space-xl); border-bottom: 1px solid var(--color-border); }
+        .form-field:last-child { border-bottom: none; }
+        .field-label { font-size: var(--text-body); font-weight: 600; margin-bottom: var(--space-sm); color: var(--color-heading); }
+        .field-required { color: var(--color-error); margin-left: var(--space-xs); }
+        .field-description { font-size: var(--text-small); color: var(--color-text-secondary); margin: var(--space-xs) 0 var(--space-md); }
+        input[type="text"], input[type="email"] { width: 100%; box-sizing: border-box; min-height: var(--touch-target-min); padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-border); border-radius: 6px; font-size: var(--text-body); font-family: var(--font-primary); }
+        .file-info { margin-top: var(--space-md); font-size: var(--text-small); color: var(--color-text-secondary); }
+        .note-box { background: var(--color-surface); border: 1px solid var(--color-border); padding: var(--space-md); margin: var(--space-xl) 0; border-radius: 6px; }
+        .note-box h3 { font-size: var(--text-h3); line-height: 1.3; font-weight: 600; margin: 0 0 var(--space-sm); color: var(--color-heading); }
+        .note-box p { font-size: var(--text-small); color: var(--color-text-secondary); margin: 0; }
+        .instruction { background: var(--color-bg); border: 1px solid var(--color-border); padding: var(--space-md); margin-bottom: var(--space-xl); border-radius: 6px; }
+        .instruction h3 { font-size: var(--text-h3); line-height: 1.3; font-weight: 600; color: var(--color-heading); margin: 0 0 var(--space-sm); }
+        .instruction p { font-size: var(--text-small); color: var(--color-text); margin: 0; }
+        code { background: var(--color-bg); padding: 2px 6px; border-radius: 6px; font-family: var(--font-mono); font-weight: 500; font-size: var(--text-tag); }
     </style>
     <link rel="stylesheet" href="/assets/css/header.css">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -242,7 +87,7 @@
                 <div class="field-description">
                     Upload a square photo (500x500px or larger recommended)
                 </div>
-                <button class="file-upload-button">
+                <button type="button" class="btn btn--primary">
                     📎 Choose file
                 </button>
                 <div class="file-info">
@@ -263,7 +108,7 @@
             </div>
 
             <!-- Submit Button -->
-            <button class="submit-button">Submit</button>
+            <button type="button" class="btn btn--primary">Submit</button>
 
             <!-- After submission message -->
             <div class="note-box" style="margin-top: 2rem;">
@@ -291,21 +136,21 @@
             <h2 style="margin-bottom: 1rem;">📝 Google Form Configuration Checklist</h2>
 
             <h3 style="margin-top: 1.5rem; margin-bottom: 0.5rem;">Form Settings</h3>
-            <ul style="margin-left: 1.5rem; color: #5f6368;">
+            <ul style="margin-left: 1.5rem; color: var(--color-text-secondary);">
                 <li>✅ Collect email addresses (optional but recommended)</li>
                 <li>✅ Limit to 1 response per user (optional)</li>
                 <li>✅ Set confirmation message</li>
             </ul>
 
             <h3 style="margin-top: 1.5rem; margin-bottom: 0.5rem;">Fields to Create</h3>
-            <ul style="margin-left: 1.5rem; color: #5f6368;">
+            <ul style="margin-left: 1.5rem; color: var(--color-text-secondary);">
                 <li><strong>Field 1:</strong> Short answer → "Your Name" → Optional</li>
                 <li><strong>Field 2:</strong> Email → "Email Address" → Optional</li>
                 <li><strong>Field 3:</strong> File upload → "Your Photo" → Optional → Images only, 10MB max</li>
             </ul>
 
             <h3 style="margin-top: 1.5rem; margin-bottom: 0.5rem;">Data You'll Need to Copy</h3>
-            <ul style="margin-left: 1.5rem; color: #5f6368;">
+            <ul style="margin-left: 1.5rem; color: var(--color-text-secondary);">
                 <li>Form action URL: <code>https://docs.google.com/forms/d/e/[FORM_ID]/formResponse</code></li>
                 <li>Field 1 entry ID: <code>entry.XXXXXXXXX</code></li>
                 <li>Field 2 entry ID: <code>entry.XXXXXXXXX</code></li>
@@ -313,14 +158,14 @@
             </ul>
 
             <h3 style="margin-top: 1.5rem; margin-bottom: 0.5rem;">Where to Update the Code</h3>
-            <div style="background: #f8f9fa; padding: 1rem; border-radius: 4px; margin-top: 0.5rem;">
-                <p style="margin-bottom: 0.5rem; color: #5f6368;"><strong>File:</strong> <code>atlas-portal/script.js</code></p>
-                <p style="margin-bottom: 0.5rem; color: #5f6368;"><strong>Object:</strong> <code>GOOGLE_FORM_CONFIG</code></p>
-                <p style="margin: 0; color: #5f6368;"><strong>Lines:</strong> Near the top of the file (~line 18-30)</p>
+            <div style="background: var(--color-bg); padding: 1rem; border-radius: 6px; margin-top: 0.5rem;">
+                <p style="margin-bottom: 0.5rem; color: var(--color-text-secondary);"><strong>File:</strong> <code>atlas-portal/script.js</code></p>
+                <p style="margin-bottom: 0.5rem; color: var(--color-text-secondary);"><strong>Object:</strong> <code>GOOGLE_FORM_CONFIG</code></p>
+                <p style="margin: 0; color: var(--color-text-secondary);"><strong>Lines:</strong> Near the top of the file (~line 18-30)</p>
             </div>
 
             <h3 style="margin-top: 1.5rem; margin-bottom: 0.5rem;">Privacy Considerations</h3>
-            <ul style="margin-left: 1.5rem; color: #5f6368;">
+            <ul style="margin-left: 1.5rem; color: var(--color-text-secondary);">
                 <li>✅ Clear disclosure about photo usage (already in portal)</li>
                 <li>✅ Optional submission (nothing is required)</li>
                 <li>✅ Purpose stated clearly</li>
@@ -328,6 +173,7 @@
                 <li>⚠️ Google Forms file upload requires user login</li>
             </ul>
         </div>
-    </div>
+    </div></main>
+    <script src="/assets/js/footer.js"></script>
 </body>
 </html>

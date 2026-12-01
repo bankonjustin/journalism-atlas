@@ -57,7 +57,7 @@ body { font-family: var(--ff); background: var(--page-bg); color: #ffffff; line-
         }
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; display: block; }
-.container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 48px; }
+/* v16.3: .container comes from components.css (1440px, 48px side padding, 16px below 768px); no page-local container */
 
 /* =========================================
    NAV
@@ -497,7 +497,7 @@ img { max-width: 100%; display: block; }
   font-size: 14px;
   line-height: 1.75;
   color: #444;
-  max-width: 760px;
+  max-width: var(--measure-text);
   margin-bottom: 28px;
 }
 .methodology-body p + p { margin-top: 14px; }
@@ -592,7 +592,6 @@ img { max-width: 100%; display: block; }
    RESPONSIVE
    ========================================= */
 @media (max-width: 960px) {
-  .container { padding: 0 24px; }
   .hero-inner { grid-template-columns: 1fr; gap: 40px; }
   .hero-stats { flex-direction: row; flex-wrap: wrap; }
   .hero-stat-card { flex: 1; min-width: 140px; }
@@ -603,7 +602,6 @@ img { max-width: 100%; display: block; }
   .cta-inner { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
-  .container { padding: 0 16px; }
   .hero { padding: 48px 0 40px; }
   .creator-grid { grid-template-columns: 1fr; }
   .nav-inner { padding: 0 16px; }

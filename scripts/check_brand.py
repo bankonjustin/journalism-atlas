@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-check_brand.py: enforces the locked rules in docs/design/DESIGN-TOKENS-v16.2.md.
+check_brand.py: enforces the locked rules in docs/design/DESIGN-TOKENS-v16.3.md.
 
-Allowlist, not blocklist: anything not named in v16.2 fails.
+Allowlist, not blocklist: anything not named in v16.3 fails.
 
   python3 scripts/check_brand.py                  # ratchet: fail on any NEW violation (default; used by build-dist.sh)
   python3 scripts/check_brand.py --strict         # fail on ANY violation (target state)
@@ -13,7 +13,7 @@ Allowlist, not blocklist: anything not named in v16.2 fails.
                                                   # unless scripts/check_brand.py itself changed since <git-ref>
   python3 scripts/check_brand.py path/to/page.html ...   # check named files only (strict for those files)
 
-Rules (v16.2 § Enforcement):
+Rules (v16.3 § Enforcement; the v16.2 rules below carry over):
   font-family   a font not on the allowlist (Inter, Merriweather, Source Code Pro, Material Symbols Outlined);
                 also Inter italic 500 (`1,500`) in a Google Fonts link. Inter 400/600/700 and Merriweather 400/700 italics pass,
                 and Inter 0,500 stays accepted while the v16.2 interim treatment stands
@@ -25,7 +25,7 @@ Rules (v16.2 § Enforcement):
   font-literal  a font named directly on a page instead of var(--font-*) (only variables.css may name families)
   font-size     text below 12px, anywhere (pages, inline styles, JS strings)
   font-weight   800 or 900
-  pill-radius   border-radius 999px / 9999px
+  pill-radius   RETIRED in v16.3: folded into `radius` (old baseline entries disappear on the next --write-baseline)
   color         a hex color (3, 4, 6 or 8 digits) whose base is not in the v16.1 palette (Tiers 1-5, Neutral and Cool scales)
   lime-text     Lime Green used as a text color
   color-alpha   a 4- or 8-digit hex whose base IS a palette color: transparency, for James to review
@@ -37,6 +37,22 @@ Rules (v16.2 § Enforcement):
                 Any other rgb/hsl value is flagged wherever it appears.
   color-name    a CSS named color (red, orange, tomato...) as the value of a color-bearing property or attribute;
                 white, black, transparent, currentColor and the CSS-wide keywords are not flagged
+
+v16.3 rules (added Nov 30 2026 in MEASURING mode: every file starts at its current count in brand-baseline.json; see scan_v163):
+  font-load         a font <link>, @import or @font-face outside assets/js/header.js (Merriweather-only loads pass on editorial article paths)
+  font-scale        a font-size not in {48, 36, 28, 20, 16, 13, 12}px or var(--text-*) (15px only in .btn rules; the share card's 96/38/34/26/24 only in
+                    .sq* rules on pulse.html); a media query that sets a --text-* variable
+  weight-by-family  Source Code Pro / var(--font-mono) without font-weight 500; any other explicit font-weight 500 (Inter 500)
+  radius            border-radius other than 0, 6px, "6px 6px 0 0" or 50% (replaces pill-radius)
+  acid-on-light     Acid in color, border*, outline* or stroke in a rule not scoped to [data-surface="dark"], .on-dark or .f-cluster.is-on
+  surface-class     a class named on-dark-* (other than .on-dark); a dark <section> without data-surface="dark" or .on-dark
+  container         max-width above 680px, or horizontal padding, in a rule targeting a <section> or its direct child (other than .container)
+  shared-chrome     a public page without header.js and footer.js; .top-nav / .mobile-menu / .atlas-strip / .site-footer selectors outside header.css;
+                    data-header-theme
+  var-drift         variables.css against the :root CSS in DESIGN-TOKENS-v16.3.md, compared on resolved values; plus TOKENS_EXTRA (--touch-target-min, 44px,
+                    stated only in the tokens' prose)
+  These are text scanners. Each approximation is named in the comment above its rule in scan_v163.
+  Exempt paths: EXCLUDED below (Nodes and Networks paths; the Google Form mock-up is exempt only while it is password-protected at deploy: CONDITIONAL).
 """
 import json, os, re, subprocess, sys
 from collections import defaultdict
@@ -56,8 +72,6 @@ EXCLUDED = (
     ".claude/", ".beads/", "pipeline/", "scripts/",
     # Co-branded report exception: Nodes and Networks (ASU / Knight Center at Cronkite)
     "preview/nodes-and-networks-", "preview/nn-launch-kit/", "preview/nn-launch-kit-staging/", "assets/nn5/", "nn/", "nodes-networks-v5/", "tools/preview-build/",
-    # Internal mock of a Google Form (uses Roboto to match Google Forms)
-    "atlas-portal/google-form-template.html",
 )
 SERIF_ARTICLE_PATHS = ("watershed/", "preview/creator-election-accf6f68/")   # editorial articles: watershed/, the Collab Button essay while it sits at its gated preview path (added Dec 1 2026, Justin; add research/collab-button-election/ at the public apply) and long-form report template pages (v16 § Exceptions)
 # add the long-form report path here when the first report page is built (v16 § Exceptions)
@@ -135,7 +149,7 @@ WEIGHT = re.compile(r"font-weight\s*:\s*(800|900)\b")
 PILL = re.compile(r"border-radius\s*:\s*9{3,4}px")
 LIME_TEXT = re.compile(r"(?:^|[;{\s\"'])color\s*:\s*(#97d600|var\(--color-lime\))", re.I)
 RULEBLOCK = re.compile(r"([^{}]{1,400})\{([^{}]*)\}")
-# v16.2 mono-italic: Source Code Pro is upright only (DESIGN-TOKENS-v16.2.md § Font Tokens)
+# v16.2 mono-italic: Source Code Pro is upright only (DESIGN-TOKENS-v16.3.md § Font Tokens)
 ITALIC_STYLE = re.compile(r"font-style\s*:\s*(italic|oblique)\b", re.I)
 MONO_USE = re.compile(r"var\(--font-mono\)|source\s*code\s*pro", re.I)
 MONO_CLASS = re.compile(r"\.[\w-]*(eyebrow|tag|label|badge|meta)(?![\w])", re.I)   # Label, Tag, eyebrow, badge, card-meta classes
@@ -223,6 +237,276 @@ def in_prose_string(text, pos):
                 return True
     return False
 
+# ══ v16.3 rules (DESIGN-TOKENS-v16.3.md § Enforcement) ═══════════════════════════════════════════════════════════
+# font-load, font-scale, weight-by-family, radius (replaces pill-radius), acid-on-light, surface-class, container,
+# shared-chrome, var-drift. Pass 1 (Nov 30 2026) landed them in MEASURING mode: every file's current count is in
+# brand-baseline.json, so nothing fails until a count goes UP. Pass 3 ratchets the seven touched files to zero.
+# These are text scanners, not a CSS/HTML engine. Where a rule is approximated, the approximation is named below.
+TOKENS_FILE = os.path.join(ROOT, "docs", "design", "DESIGN-TOKENS-v16.3.md")
+TOKENS_EXTRA = {"--touch-target-min": "44px"}   # named extra check: stated in the tokens' prose (Site Footer touch targets), not in a CSS block. Remove when v16.4 carries it in a block
+SCALE_PX = {48, 36, 28, 20, 16, 13, 12}          # Display, H1, H2, H3, Body, Small, Label/Tag-ish (v16.3 Type Scale)
+SHARE_CARD_PX = {96, 38, 34, 26, 24}             # Pulse share card interim: only in .sq* rules on pulse.html
+RADIUS_OK = {"0", "0px", "6px", "6px 6px 0 0", "50%", "inherit", "initial", "unset"}
+FALLBACK_FACE_FILE = "assets/css/variables.css"   # PROVISIONAL carve-out for font-load, pending James: these three local()-only fallback faces, in this file only. Do not widen.
+FALLBACK_FACES = {"Inter Fallback", "Source Code Pro Fallback", "Merriweather Fallback"}
+ACID_RX = re.compile(r"#ceff00\b|var\(\s*--color-(?:acid|accent)\s*\)", re.I)
+DARK_SCOPE_RX = re.compile(r"""\[data-surface=["']?dark["']?\]|\.on-dark(?![\w-])|\.f-cluster\.is-on""")
+CHROME_SEL_RX = re.compile(r"(?:^|[\s,>+~])\.(?:top-nav|mobile-menu|atlas-strip|site-footer)(?![\w-])")
+DARK_BG_RX = re.compile(r"\s*(?:#000000?\b|#121212\b|black\b|var\(\s*--color-surface-dark\s*\)|var\(\s*--gray-neutral-7\s*\))", re.I)
+SECTIONISH_NAME_RX = re.compile(r"sec-inner|hero-inner|-section(?![\w-])|-band(?![\w-])|-strip(?![\w-])")  # approximation for CSS files that cannot see the HTML
+
+def _strip_comments(t):
+    return re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m.group(0)), t, flags=re.S)
+
+def _media_blocks(t):
+    """(start, end) of every @media block, by brace matching."""
+    out, i = [], 0
+    while True:
+        i = t.find("@media", i)
+        if i < 0: return out
+        j = t.find("{", i)
+        if j < 0: return out
+        d, k = 1, j + 1
+        while k < len(t) and d:
+            d += (t[k] == "{") - (t[k] == "}"); k += 1
+        out.append((i, k)); i = k
+
+def _css_rules(t):
+    """(selector, body, body_start) for each innermost selector{...}; linear scan. t must already have comments blanked."""
+    i = 0
+    while True:
+        o = t.find("{", i)
+        if o < 0: return
+        c = t.find("}", o + 1)
+        if c < 0: return
+        n = t.find("{", o + 1)
+        if n != -1 and n < c:
+            i = o + 1; continue
+        lo = max(t.rfind(ch, 0, o) for ch in ";{}")
+        sel = t[max(lo + 1, o - 400):o].strip()
+        i = c + 1
+        if not sel or not re.match(r"^[.#\[*:a-zA-Z>~+&]", sel): continue
+        if re.search(r"\b(?:function|if|for|while|switch|catch|else|return)\b|=>|\(\s*\)\s*$", sel): continue
+        yield sel, t[o + 1:c], o + 1
+
+_DECL_RX = re.compile(r"(?<![\w-])([a-z-]+)\s*:\s*([^;}]+)", re.I)
+def _decls(body):
+    for d in _DECL_RX.finditer(body):
+        yield d.group(1).lower(), re.sub(r"\s*!important", "", d.group(2).strip()), d.start()
+
+def _inline_blocks(t):
+    for m in re.finditer(r'\bstyle\s*=\s*"([^"]*)"', t, re.I):
+        yield "[inline style]", m.group(1), m.start(1)
+
+def _to_px(v):
+    m = re.fullmatch(r"(\d*\.?\d+)\s*(px|rem)?", v.strip().lower())
+    return None if not m else float(m.group(1)) * (16 if m.group(2) == "rem" else 1)
+
+def _vars(t, skip_media=False):
+    """--name: value pairs (first wins). skip_media drops @media blocks."""
+    t = _strip_comments(t)
+    if skip_media:
+        for a, b in reversed(_media_blocks(t)): t = t[:a] + t[b:]
+    out = {}
+    for m in re.finditer(r"(--[\w-]+)\s*:\s*([^;{}]+);", t):
+        out.setdefault(m.group(1), re.sub(r"\s*!important", "", m.group(2)).strip())
+    return out
+
+def _norm(v):
+    v = re.sub(r"#([0-9a-f])([0-9a-f])([0-9a-f])\b", r"#\1\1\2\2\3\3", v.lower())
+    return re.sub(r"\s+", "", v).rstrip(";")
+
+def _resolve(v, table, depth=0):
+    if depth > 8: return v
+    def sub(m):
+        if m.group(1) in table: return _resolve(table[m.group(1)], table, depth + 1)
+        return (m.group(2) or m.group(0)).strip()
+    return re.sub(r"var\(\s*(--[\w-]+)\s*(?:,\s*([^)]*))?\)", sub, v)
+
+_TOK = {}
+def _tokens():
+    """Resolved token values from the :root blocks of the CSS fences in DESIGN-TOKENS-v16.3.md (first definition wins, @media blocks skipped)."""
+    if _TOK: return _TOK
+    try: md = open(TOKENS_FILE, encoding="utf-8").read()
+    except OSError:
+        _TOK["__missing__"] = {}; return _TOK
+    raw = {}
+    for blk in re.findall(r"```css\n(.*?)```", md, re.S):
+        for k, v in _vars(blk, skip_media=True).items(): raw.setdefault(k, v)
+    media = {}
+    for blk in re.findall(r"```css\n(.*?)```", md, re.S):
+        cb = _strip_comments(blk)
+        for a, b in _media_blocks(cb):
+            for k, v in _vars(cb[a:b]).items(): media.setdefault(k, v)   # the tokens' own @media overrides (e.g. --container-pad below 768px)
+    _TOK["raw"] = raw
+    _TOK["res"] = {k: _norm(_resolve(v, raw)) for k, v in raw.items()}
+    _TOK["media"] = {k: _norm(_resolve(v, {**raw, **media})) for k, v in media.items()}
+    return _TOK
+
+def is_public_page(rel):
+    """Mirrors what build-dist.sh publishes as pages."""
+    if not rel.endswith(".html"): return False
+    if rel.startswith(("partners/", "lab/", "watershed/", "atlas-portal/")): return True
+    if rel.startswith("preview/"): return rel.endswith("/index.html")
+    return "/" not in rel
+
+def scan_v163(rel, text, add):
+    ext = rel.rsplit(".", 1)[-1]
+    clean = _strip_comments(text)
+    rules = list(_css_rules(clean))
+    rules_i = rules + (list(_inline_blocks(text)) if ext == "html" else [])
+    try: vtable = _vars(open(os.path.join(ROOT, "assets", "css", "variables.css"), encoding="utf-8").read(), skip_media=True)
+    except OSError: vtable = {}
+
+    # font-load: any font <link>, @import or @font-face outside assets/js/header.js. Merriweather-only loads pass on editorial article paths.
+    if rel != "assets/js/header.js":
+        for m in re.finditer(r"<link[^>]+(?:fonts\.googleapis\.com|fonts\.gstatic\.com|use\.typekit|fonts\.bunny)[^>]*>", text, re.I):
+            tag = m.group(0)
+            if re.search(r"rel\s*=\s*[\"']?(?:preconnect|dns-prefetch)", tag, re.I): continue
+            if rel.startswith(SERIF_ARTICLE_PATHS) and "Merriweather" in tag and not re.search(r"family=(?:Inter|Source|JetBrains|Roboto|Material)", tag, re.I): continue
+            add("font-load", m.start(), "font <link>: " + tag)
+        for m in re.finditer(r"@import\s+(?:url\()?['\"]?[^;\n]*fonts[^;\n]*", clean):
+            add("font-load", m.start(), "font @import: " + m.group(0))
+        for m in re.finditer(r"@font-face\s*\{[^}]*\}", clean):
+            fam = re.search(r"font-family\s*:\s*['\"]?([^;'\"]+)", m.group(0))
+            if rel == FALLBACK_FACE_FILE and fam and fam.group(1).strip() in FALLBACK_FACES and "url(" not in m.group(0): continue   # PROVISIONAL carve-out (Justin, Nov 30 2026; pending James): the three metric-matched local() fallback faces, by family, in variables.css only
+            add("font-load", m.start(), "@font-face")
+        for m in re.finditer(r"fonts\.googleapis\.com/css2?\?[^'\"`\s)]+", text):   # URLs built in JS
+            ctx = text[max(0, m.start() - 200):m.start()].split("\n")[-1]
+            if not re.search(r"<link|@import", ctx) and not (rel.startswith(SERIF_ARTICLE_PATHS) and "Merriweather" in m.group(0)):
+                add("font-load", m.start(), "script-built font URL: " + m.group(0))
+
+    # font-scale: sizes in the scale or var(--text-*); 15px only in .btn rules; the share card sizes only in .sq* rules on pulse.html;
+    # no @media block may set a --text-* variable. Approximation: em and % are flagged (relative to a parent the scanner can't see).
+    for a, b in _media_blocks(clean):
+        if re.search(r"--text-[\w-]+\s*:", clean[a:b]): add("font-scale", a, "@media sets a --text-* variable")
+    for sel, body, bpos in rules_i:
+        for prop, val, off in _decls(body):
+            if prop != "font-size" or re.search(r"var\(\s*--text-", val) or val.lower() in ("inherit", "initial", "unset", "revert", "0"): continue
+            px = _to_px(val)
+            if px is not None:
+                if px in SCALE_PX: continue
+                if px == 15 and re.search(r"\.btn(?![\w-])", sel): continue
+                if rel == "pulse.html" and px in SHARE_CARD_PX and re.search(r"\.sq", sel): continue
+            add("font-scale", bpos + off, f"{sel[:40]} {{ font-size: {val} }}")
+    for m in re.finditer(r'\bfont-size\s*=\s*["\'](\d*\.?\d+)', text):
+        if float(m.group(1)) not in SCALE_PX: add("font-scale", m.start(), f"SVG font-size={m.group(1)}")
+    for m in re.finditer(r"\.font\s*=\s*['\"`][^'\"`]*?(\d*\.?\d+)px", text):
+        if float(m.group(1)) not in SCALE_PX: add("font-scale", m.start(), "canvas font " + m.group(0)[:50])
+    for m in re.finditer(r"\.fontSize\s*=\s*['\"`](\d*\.?\d+)px", text):
+        if float(m.group(1)) not in SCALE_PX: add("font-scale", m.start(), "JS fontSize " + m.group(0)[:50])
+
+    # weight-by-family: a Source Code Pro / var(--font-mono) rule must say font-weight: 500; any other explicit font-weight: 500 is Inter 500 (not for new use).
+    # Approximation: a mono rule with no weight is flagged as "inherits" even if its parent already sets 500.
+    for sel, body, bpos in rules_i:
+        ds = list(_decls(body))
+        fam = next((v for p, v, _ in ds if p in ("font-family", "font")), "")
+        w = next((v for p, v, _ in ds if p == "font-weight"), None)
+        if re.search(r"--font-mono|source code pro", fam, re.I):
+            if w is None: add("weight-by-family", bpos, f"{sel[:50]}: mono rule with no weight (inherits)")
+            elif w.strip() != "500": add("weight-by-family", bpos, f"{sel[:50]}: mono weight {w}")
+        elif w is not None and w.strip() == "500":
+            add("weight-by-family", bpos, f"{sel[:50]}: Inter 500")
+
+    # radius (replaces pill-radius): only 0, 6px, 6px 6px 0 0 and 50%. Corner longhands: 0, 6px, 50%. var() is resolved from variables.css.
+    for sel, body, bpos in rules_i:
+        for prop, val, off in _decls(body):
+            if not re.fullmatch(r"border(?:-(?:top|bottom)-(?:left|right))?-radius", prop): continue
+            r = re.sub(r"\s+", " ", _resolve(val, vtable).lower().strip()) if "var(" in val else re.sub(r"\s+", " ", val.lower().strip())
+            if r in RADIUS_OK or (prop != "border-radius" and r in ("0", "0px", "6px", "50%")): continue
+            add("radius", bpos + off, f"{sel[:40]} {prop}: {val}")
+    for m in re.finditer(r"\.borderRadius\s*=\s*['\"`]([^'\"`]+)", text):
+        if m.group(1).strip().lower() not in RADIUS_OK: add("radius", m.start(), "JS borderRadius " + m.group(1))
+
+    # acid-on-light: Acid in color, border*, outline* or stroke, in a rule not scoped to a dark surface. Fills and tints pass.
+    # Approximation: scoping is by selector text only, so a dark band styled through an unscoped selector is over-counted.
+    for sel, body, bpos in rules_i:
+        if DARK_SCOPE_RX.search(sel): continue
+        for prop, val, off in _decls(body):
+            if not (prop == "color" or prop.startswith(("border", "outline")) or prop in ("stroke", "-webkit-text-stroke")): continue
+            if prop.endswith(("radius", "width", "style")): continue
+            if ACID_RX.search(val): add("acid-on-light", bpos + off, f"{sel[:45]} {prop}: {val[:30]}")
+
+    # surface-class: no class named on-dark-* (other than .on-dark); a <section> whose class gives it a black / surface-dark background needs data-surface or .on-dark.
+    for m in re.finditer(r"(?<![\w-])\.on-dark-[\w-]+", clean):
+        add("surface-class", m.start(), "selector " + m.group(0))
+    for m in re.finditer(r"""class(?:Name)?\s*=\s*["'`]([^"'`]*)["'`]|classList\.(?:add|toggle)\(\s*["'`]([^"'`]*)["'`]""", text):
+        for c in (m.group(1) or m.group(2) or "").split():
+            if re.fullmatch(r"on-dark-[\w-]+", c): add("surface-class", m.start(), "class " + c)
+    dark_cls = set()
+    for sel, body, bpos in rules:
+        if "site-footer" in sel: continue
+        for prop, val, off in _decls(body):
+            if prop in ("background", "background-color") and DARK_BG_RX.match(val):
+                dark_cls.update(re.findall(r"\.([\w-]+)", sel))
+    if ext == "html":
+        for m in re.finditer(r"<section\b([^>]*)>", text, re.I):
+            cm = re.search(r'class\s*=\s*"([^"]*)"', m.group(1)); cl = cm.group(1).split() if cm else []
+            if set(cl) & dark_cls and "data-surface" not in m.group(1) and "on-dark" not in cl:
+                add("surface-class", m.start(), "dark <section> without data-surface: " + m.group(1).strip()[:60])
+
+    # container: max-width above 680px, or horizontal padding, in a rule that targets a <section> or its direct child (other than .container).
+    # Approximation: "targets a section" = element selector `section`, a class used on a <section> in the same file, the class of a section's first child element,
+    # or (CSS files only, which can't see HTML) a class name that looks like a section wrapper.
+    sect_cls = set()
+    if ext == "html":
+        for m in re.finditer(r"<section\b([^>]*)>(\s*<\w+\b[^>]*class\s*=\s*\"([^\"]*)\")?", text, re.I):
+            cm = re.search(r'class\s*=\s*"([^"]*)"', m.group(1))
+            if cm: sect_cls.update(cm.group(1).split())
+            if m.group(3): sect_cls.update(m.group(3).split())
+    for sel, body, bpos in rules:
+        if re.fullmatch(r"\.(?:container|measure)", sel.strip()): continue
+        hit = False
+        for s in (x.strip() for x in sel.split(",")):
+            if re.search(r"(?:^|[\s>+~])section(?![\w-])", s) or any(re.search(r"\.%s(?![\w-])" % re.escape(c), s) for c in sect_cls) or (ext != "html" and SECTIONISH_NAME_RX.search(s)):
+                hit = True; break
+        if not hit: continue
+        for prop, val, off in _decls(body):
+            if prop == "max-width":
+                px = _to_px(val)
+                if px is not None and px > 680: add("container", bpos + off, f"{sel[:45]} max-width: {val}")
+            elif prop in ("padding-left", "padding-right", "padding-inline", "padding-inline-start", "padding-inline-end"):
+                if val.strip() not in ("0", "0px"): add("container", bpos + off, f"{sel[:45]} {prop}: {val}")
+            elif prop == "padding":
+                parts = re.findall(r"var\([^)]*\)|\S+", val)
+                horiz = [parts[0]] if len(parts) == 1 else [parts[1]] if len(parts) in (2, 3) else [parts[1], parts[3]] if len(parts) == 4 else []
+                if any(h not in ("0", "0px") for h in horiz): add("container", bpos + off, f"{sel[:45]} padding: {val}")
+
+    # shared-chrome: every public page loads header.js and footer.js; .top-nav, .mobile-menu, .atlas-strip, .site-footer selectors live only in header.css; no data-header-theme.
+    if ext == "html" and is_public_page(rel):
+        for js in ("header.js", "footer.js"):
+            if not re.search(r"<script[^>]+src=[\"'][^\"']*assets/js/" + re.escape(js), text):
+                add("shared-chrome", 0, f"page does not load {js}")
+    if rel != "assets/css/header.css":
+        for sel, body, bpos in rules:
+            if any(CHROME_SEL_RX.search(s.strip()) for s in sel.split(",")):
+                add("shared-chrome", bpos, f"chrome selector outside header.css: {sel[:60]}")
+    for m in re.finditer(r"data-header-theme", clean):
+        add("shared-chrome", m.start(), "data-header-theme")
+
+    # var-drift: variables.css against the :root CSS in DESIGN-TOKENS-v16.3.md, on RESOLVED values (var() followed to hex or px). A different value in an
+    # @media block counts as drift too. TOKENS_EXTRA adds checks for values that live only in the tokens' prose.
+    if rel == "assets/css/variables.css":
+        tok = _tokens()
+        if "res" not in tok:
+            add("var-drift", 0, "DESIGN-TOKENS-v16.3.md not found; var-drift not evaluated")
+        else:
+            base = _vars(text, skip_media=True)
+            def where(k):
+                m = re.search(re.escape(k) + r"\s*:", clean); return m.start() if m else 0
+            for k, v in base.items():
+                r = _norm(_resolve(v, base))
+                if k in tok["res"] and tok["res"][k] != r: add("var-drift", where(k), f"{k}: file {r}  tokens {tok['res'][k]}")
+            for a, b in _media_blocks(clean):
+                for k, v in _vars(clean[a:b]).items():
+                    got = _norm(_resolve(v, {**base, **_vars(clean[a:b])}))
+                    want = tok["media"].get(k, tok["res"].get(k))   # a media override must match the tokens' own media override, else the base value
+                    if want is not None and want != got:
+                        add("var-drift", a, f"{k}: @media override {v}  tokens {want}")
+            for k, want in TOKENS_EXTRA.items():
+                if k in base and _norm(_resolve(base[k], base)) != _norm(want): add("var-drift", where(k), f"{k}: file {base[k]}  tokens (prose) {want}")
+# ══ end v16.3 rules ═══════════════════════════════════════════════════════════════════════════════════════════════
+
 def scan(path, text):
     v = defaultdict(list)
     rel = path
@@ -288,8 +572,7 @@ def scan(path, text):
 
     for m in WEIGHT.finditer(text):
         add("font-weight", m.start(), m.group(0))
-    for m in PILL.finditer(text):
-        add("pill-radius", m.start(), m.group(0))
+    # pill-radius is retired: the v16.3 `radius` rule (scan_v163) covers 999px and every other off-spec radius
     for m in LIME_TEXT.finditer(text):
         add("lime-text", m.start(), m.group(0))
 
@@ -329,6 +612,7 @@ def scan(path, text):
     for rx in COLOR_JS:
         for m in rx.finditer(text):
             named(m.group(1), m.start())
+    scan_v163(rel, text, add)
     return v
 
 def files_to_check(args):
@@ -423,7 +707,7 @@ def main():
         for r, n in sorted(by_rule.items(), key=lambda x: (-x[1], x[0])):
             print(f"  {r:14} {n}")
     if new and "--report" not in flags:
-        print("\nFAILED: new violations of DESIGN-TOKENS-v16.2 (above). Use a token from docs/design/DESIGN-TOKENS-v16.2.md.")
+        print("\nFAILED: new violations of DESIGN-TOKENS-v16.3 (above). Use a token from docs/design/DESIGN-TOKENS-v16.3.md.")
         for f, r, n, a in new:
             print(f"  {f}: {r} {n} (baseline {a})")
         return 1

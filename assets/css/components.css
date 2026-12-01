@@ -255,7 +255,7 @@ a:active .link-instruction:not(a) {
 .btn-icon:hover,
 .btn-icon:active {
   background: var(--color-accent);
-  border-color: var(--color-accent);
+  border-color: transparent;   /* v16.3: the Acid fill paints under the border, so this looks the same; an Acid border on a light surface fails acid-on-light */
   color: var(--color-heading);
 }
 .btn-icon:disabled,
@@ -291,7 +291,19 @@ button.link-instruction { background: none; border: 0; padding: 0; text-align: l
   outline: 2px solid var(--color-focus-on-light);
   outline-offset: 2px;
 }
-:where(.on-dark, [data-surface="dark"]) :focus-visible,
-:root[data-header-theme="black"] :where(.top-nav, .mobile-menu) :focus-visible {
+:where(.on-dark, [data-surface="dark"]) :focus-visible {
   outline-color: var(--color-focus);
 }
+
+/* ── v16.3 layout container (DESIGN-TOKENS-v16.3.md § Layout Container) ──
+   A section keeps its background and vertical padding and has NO horizontal padding or max-width; its direct inner
+   wrapper carries .container. Backgrounds run edge to edge; only content is contained. Header, strip and footer use
+   the same values (header.css restates them with fallbacks for pages that don't load this file). */
+.container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+.measure { max-width: var(--measure-text); }   /* running text: intros, notes, captions */

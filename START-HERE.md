@@ -2,14 +2,27 @@
 
 *Updated 2026-10-31 (sweep). Delete an item when it is resolved.*
 
-Design rules: DESIGN-TOKENS-v16.2.md. Open design questions for James live in docs/design/v15-session-2/JAMES-OPEN-ITEMS.md.
+Design rules: DESIGN-TOKENS-v16.3.md. Open design questions for James live in docs/design/v15-session-2/JAMES-OPEN-ITEMS.md.
+
+## v16.3 rollout: what's open (added 2026-11-30)
+- **36 public pages still fail `shared-chrome`** (11 load neither `header.js` nor `footer.js`, 25 build their own footer). They sit in the baseline. List and reasons: `docs/briefs/V163-WORKING-INVENTORY.md` section 5.
+- **`--touch-target-min` (44px)** is only in the tokens' prose; ask James to carry it in a CSS block in v16.4 (`check_brand.py` checks it as a named extra).
+- **`font-load` carve-out** for the three local-only fallback `@font-face` rules in `variables.css` is provisional, pending James.
+- **`watershed/` redefines four colours inline** (`--color-text #303036`, `--color-text-secondary #5e5e64`, `--color-text-on-dark-2` and `--color-border #c6c6cd`); `var-drift` only checks `variables.css`.
+- **`ATLAS-EDITORIAL-STYLE-v1.md`** still names v16.2 / v5.2 in six places.
+- **Footer logo** `Atlas_logo_lockup_stacked_wht_web.svg` is a stand-in copy; the real asset is James's.
+- **Pulse share card:** with the 7.10 no-clipping rule the evidence line is hidden on the W48 card (content is 1126px tall). Design decision for v17.
+- **Farhi draft:** the in-page password gate is client-side (password visible in the source); it is not real protection.
+- **N&N report header** now follows the shared header alignment (it loads the shared `header.css`/`header.js`).
+- **v17 items** the tokens defer: category-colour beat tags, the share-card spec, a callout/quote-bar component, a dark-mode decision.
+- **Nine pages not converted to the container:** `partners/nj-lab.html`, `partners/njlab.html` (no `components.css`), `watershed/*` (editorial column), and the 36 pages above; all baselined.
 
 ## For Justin
-- **v16 install, to finish (2026-10-27):** CODEOWNERS and James's GitHub review: Deferred until after the v16.1 level-set (DESIGN-TOKENS-v16.2.md § Enforcement, item 3). Do the GitHub and Cloudflare steps in the install brief's Part E; check the first Cloudflare build log shows the brand check printing OK (or a SKIPPED warning, which means Python is missing).
+- **v16 install, to finish (2026-10-27):** CODEOWNERS and James's GitHub review: Deferred until after the v16.1 level-set (DESIGN-TOKENS-v16.3.md § Enforcement, item 3). Do the GitHub and Cloudflare steps in the install brief's Part E; check the first Cloudflare build log shows the brand check printing OK (or a SKIPPED warning, which means Python is missing).
 - **Brand-check burn-down (approved):** order is `index.html`, `pulse.html`, `city-lab-chicago.html`, then by count; Chicago is not exempt. Each fix regenerates `scripts/brand-baseline.json` in the same change.
 - **v16.1 level-set:** `docs/briefs/Atlas-v16.1-Level-Set-Pulse-For-Brands-2026-11.md` (PR 1 foundation, PR 2 For Brands, PR 3 Pulse). The provisional rules are withdrawn.
 - **TIJA LLC GitHub organization and the repo going private:** see the repo-visibility brief.
-- **Logos:** header swap done (blk/wht wired, default white). Still needed: `Atlas_logo_lockup_stacked_wht_web.svg` (the footer still uses `Journalism_Atlas_wordmark_stacked_white.svg`). The old header SVG (`Journalism_Atlas_wordmark_horizontal_lockup_black.svg`) is now unreferenced and can be deleted.
+- **Logos:** header swap done (blk/wht wired, default white). `Atlas_logo_lockup_stacked_wht_web.svg` now exists as a byte copy of `Journalism_Atlas_wordmark_stacked_white.svg` (stand-in; James to supply the real file). The old header SVG (`Journalism_Atlas_wordmark_horizontal_lockup_black.svg`) is now unreferenced and can be deleted.
 - **Partner pages have a 72px empty band above the header** (`body { padding-top: 72px }`, pre-existing; the nav is sticky now). Remove the padding?
 - **22 pages without `variables.css`** (14 hardcode a green). They were skipped everywhere. Fix = link `variables.css` (visible change) or hardcode v14 colors. Includes `partners/nj-lab.html` / `njlab.html`, whose link is a relative path that 404s. Lists: `docs/V14-STEP2I-2026-10-06.md`, `docs/V14-RESIDUAL-GREENS-2026-10-06.md`.
 - **~95 static greens could not be measured** (hover/active/JS-rendered/shared rules; listed with proposed fixes, group C of the residual TSV). Mostly on dark pages; probably compliant.
@@ -26,6 +39,6 @@ Design rules: DESIGN-TOKENS-v16.2.md. Open design questions for James live in do
 - **Release date, dateline, launch date** are open.
 - **URL:** `partners/smartnews` (default on ungate, via `git mv`) vs `/smartnews` with a redirect.
 - **Template:** should this become the reusable "partner announcement" template? Recommendation: after the second partner.
-- **Brand guide:** resolved. `ATLAS-BRAND-GUIDE-v5.2.md`, `DESIGN-TOKENS-v16.2.md` and `ATLAS-EDITORIAL-STYLE-v1.md` live in `docs/design/`; earlier versions (v3, v4, v14, v15, v16.1 tokens, v5.1 brand guide) are in `docs/design/archive/`.
+- **Brand guide:** resolved. `ATLAS-BRAND-GUIDE-v5.3.md`, `DESIGN-TOKENS-v16.3.md` and `ATLAS-EDITORIAL-STYLE-v1.md` live in `docs/design/`; earlier versions (v3, v4, v14, v15, v16.1 and v16.2 tokens, v5.1 and v5.2 brand guides) are in `docs/design/archive/`.
 - **Before ungating:** deploy the Apps Script, submit one real test application and confirm the row lands in the Sheet (the form posts with `no-cors` and shows success even when the endpoint is broken).
 - **For James:** twelve items in `docs/briefs/smartnews/REVIEW-NOTES-JAMES.md`, including error-text contrast (4.3:1) and the header search field at 390 px.

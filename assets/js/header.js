@@ -59,8 +59,7 @@ window.atlasTrack = function(eventName, params) {
     }
     ensureFont('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap');
     ensureFont('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0');
-    // Source Code Pro 500 for v15 Label/Tag/eyebrow/link styles (DESIGN-TOKENS-v15.md § Font Stack). Loaded now so it is
-    // available site-wide; nothing switches to it yet (DM Mono / JetBrains Mono are still in use).
+    // Source Code Pro 500 for Label/Tag/eyebrow/link styles (DESIGN-TOKENS-v16.3.md § Font Loading).
     ensureFont('https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap');
 
     // Shared component behaviour (keeps aria-pressed / aria-selected in step with the selected class). See components.js.
@@ -71,19 +70,9 @@ window.atlasTrack = function(eventName, params) {
         document.head.appendChild(cs);
     }
 
-    // Header theme: 'white' (default, live) or 'black' (DESIGN-TOKENS-v15.md § Site Header). Pages may request a
-    // theme with <html data-header-theme="...">; the CSS lives in header.css. The logo is chosen from the theme:
-    // blk on a white header, wht on a black header. The two files share identical geometry, so swapping them
-    // causes no layout shift. Never recolor an SVG: swap the file.
-    var HEADER_THEMES = {
-        white: { logo: '/assets/images/logos/Atlas_logo_lockup_horizontal_blk_web.svg' },
-        black: { logo: '/assets/images/logos/Atlas_logo_lockup_horizontal_wht_web.svg' }
-    };
-    // THE default. v14: white (matches the live site since the first commit). Black is a per-page choice.
-    var DEFAULT_HEADER_THEME = 'white';
-    var requestedTheme = document.documentElement.getAttribute('data-header-theme');
-    var headerTheme = HEADER_THEMES[requestedTheme] ? requestedTheme : DEFAULT_HEADER_THEME;
-    document.documentElement.setAttribute('data-header-theme', headerTheme);
+    // One header on every page (DESIGN-TOKENS-v16.3.md § Site Header): always white, with the black-on-white lockup.
+    // The black theme and its <html> attribute are retired.
+    var HEADER_LOGO = '/assets/images/logos/Atlas_logo_lockup_horizontal_blk_web.svg';
 
     // ── Site strip (config: ATLAS_STRIP at the top of this file) ──
     function stripNorm(p) { return (p || '/').replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/(.)\/$/, '$1') || '/'; }
@@ -122,19 +111,19 @@ window.atlasTrack = function(eventName, params) {
                    '<span class="atlas-strip__links"><a class="link-instruction" href="' + stripEsc(a.href) + '">' + stripEsc(a.linkText) + ' \u2192</a></span>';
         }
         return '<div class="atlas-strip" id="atlasStrip" role="region" aria-label="' + (welcome ? 'Welcome to the Atlas' : 'New from the Atlas') + '" data-strip-mode="' + (welcome ? 'welcome' : 'announce') + '">' +
-               '<div class="atlas-strip__in"><div class="atlas-strip__body">' + body + '</div>' +
+               '<div class="atlas-strip__in container"><div class="atlas-strip__body">' + body + '</div>' +
                '<button type="button" class="btn-icon atlas-strip__dismiss" id="atlasStripDismiss" aria-label="Dismiss"><svg class="atlas-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>' +
                '</div></div>';
     }
     var stripHtml = buildStrip();
 
     var html = stripHtml + [
-        '<nav class="top-nav" id="siteTopNav" data-header-theme="' + headerTheme + '">',
-        '  <div class="nav-container">',
+        '<nav class="top-nav" id="siteTopNav">',
+        '  <div class="nav-container container">',
         '    <div class="nav-logo-search">',
         '      <!-- FLAG FOR JAMES: logo wordmark length — consider icon-only treatment to free nav space -->',
         '      <a href="/" class="nav-logo">',
-        '        <img src="' + HEADER_THEMES[headerTheme].logo + '" alt="Independent Journalism Atlas">',
+        '        <img src="' + HEADER_LOGO + '" alt="Independent Journalism Atlas">',
         '      </a>',
         '      <div class="nav-search-container">',
         '        <input type="text" class="nav-search" placeholder="Search creators, topics, places..." id="navSearch" autocomplete="off" aria-label="Search creators, topics, places">',
@@ -166,10 +155,7 @@ window.atlasTrack = function(eventName, params) {
         '    <a href="/for-brands.html" class="mobile-menu-link">For Brands</a>',
         '    <a href="/research" class="mobile-menu-link">Research &amp; Writing</a>',
         '    <a href="/how-we-did-this.html" class="mobile-menu-link">How it works</a>',
-        '    <a href="/submit" class="mobile-menu-link">Submit</a>',
-        '    <a href="/partners" class="mobile-menu-link">Partners</a>',
         '    <a href="/about-this-project.html" class="mobile-menu-link">About</a>',
-        '    <a href="/contact.html" class="mobile-menu-link">Contact</a>',
         '  </nav>',
         '</div>'
     ].join('\n');

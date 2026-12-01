@@ -61,7 +61,7 @@
             background-image:
                 radial-gradient(circle at 15% 60%, rgba(206,255,0,0.10) 0%, transparent 50%),
                 radial-gradient(circle at 85% 30%, rgba(206,255,0,0.07) 0%, transparent 50%);
-            padding: 5rem 2rem 4rem;
+            padding: 5rem 0 4rem;
             text-align: center;
         }
 
@@ -114,9 +114,7 @@
 
         /* ── Main Content ── */
         .main {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 4rem 2rem;
+            padding-block: 4rem;   /* v16.3: <main class="main container"> supplies width and side padding */
         }
 
         .section-intro {
@@ -461,12 +459,12 @@
 
         /* ── Responsive ── */
         @media (max-width: 768px) {
-            .hero { padding: 3rem 1.5rem; }
+            .hero { padding: 3rem 0; }
             .collections-grid { grid-template-columns: 1fr; }
             .creator-row { grid-template-columns: 1fr 100px; }
             .creator-geo { display: none; }
             .teaser-section { padding: 2rem; }
-            .main { padding: 2.5rem 1.5rem; }
+            .main { padding-block: 2.5rem; }
         }
     </style>
     <link rel="stylesheet" href="/assets/css/header.css">
@@ -478,6 +476,7 @@
 
 <!-- Hero -->
 <section class="hero on-dark">
+<div class="container">
     <div class="hero-label">Collections</div>
     <h1>Lists of Lists</h1>
     <p>Curated groups of creators organized by beat, format, geography, and community. A different way into the Atlas.</p>
@@ -485,10 +484,11 @@
         <span class="hero-stat"><strong id="totalCount">—</strong> creators across all collections</span>
         <span class="hero-stat"><strong>8</strong> collections and growing</span>
     </div>
+</div>
 </section>
 
 <!-- Main -->
-<main class="main">
+<main class="main container">
 
     <div class="section-intro">
         <h2>Browse by Collection</h2>

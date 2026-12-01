@@ -55,12 +55,7 @@
         /* ─── Section 1: Dark Hero ──────────────────────────────── */
         .hero {
             background: #000;
-            padding: 80px 32px 64px;
-        }
-
-        .hero-inner {
-            max-width: 1100px;
-            margin: 0 auto;
+            padding: 80px 0 64px;
         }
 
         .hero .eyebrow {
@@ -100,9 +95,7 @@
         }
 
         .ticker-header {
-            padding: 0 32px;
-            max-width: 1100px;
-            margin: 0 auto 32px;
+            margin-bottom: 32px;   /* v16.3: the .container class supplies width and side padding */
         }
 
         .ticker-header .eyebrow {
@@ -203,20 +196,13 @@
             display: block; }
 
         .ticker-cta-wrap {
-            padding: 24px 32px 0;
-            max-width: 1100px;
-            margin: 0 auto;
+            padding-top: 24px;   /* v16.3: .container supplies width and side padding */
         }
 
         /* ─── Section 3: Featured Research (Dark) ───────────────── */
         .research-section {
             background: #000;
-            padding: 64px 32px;
-        }
-
-        .research-inner {
-            max-width: 1100px;
-            margin: 0 auto;
+            padding: 64px 0;
         }
 
         .research-section .eyebrow {
@@ -323,12 +309,7 @@
         /* ─── Section 4+5: Publications + Press (Light) ─────────── */
         .publications-section {
             background: var(--color-bg);
-            padding: 64px 32px 0;
-        }
-
-        .publications-inner {
-            max-width: 1100px;
-            margin: 0 auto;
+            padding: 64px 0 0;
         }
 
         .publications-section .eyebrow {
@@ -436,12 +417,7 @@
         /* ─── Press Strip ────────────────────────────────────────── */
         .press-section {
             background: var(--color-bg);
-            padding: 40px 32px 64px;
-        }
-
-        .press-inner {
-            max-width: 1100px;
-            margin: 0 auto;
+            padding: 40px 0 64px;
         }
 
         .press-section .eyebrow {
@@ -482,12 +458,7 @@
         /* ─── Section 6: Speaking (Dark) ────────────────────────── */
         .speaking-section {
             background: #000;
-            padding: 64px 32px;
-        }
-
-        .speaking-inner {
-            max-width: 1100px;
-            margin: 0 auto;
+            padding: 64px 0;
         }
 
         .speaking-section .eyebrow {
@@ -593,13 +564,8 @@
         .cta-section {
             background: #000;
             border-top: 1px solid rgba(255,255,255,0.06);
-            padding: 64px 32px;
+            padding: 64px 0;
             text-align: center;
-        }
-
-        .cta-inner {
-            max-width: 1100px;
-            margin: 0 auto;
         }
 
         .cta-section .section-headline {
@@ -637,14 +603,13 @@
             .pub-grid { grid-template-columns: 1fr; }
             .appearances-grid { grid-template-columns: 1fr 1fr; }
 
-            .hero { padding: 56px 24px 48px; }
+            .hero { padding: 56px 0 48px; }
             .research-section,
             .speaking-section,
-            .cta-section { padding: 48px 24px; }
-            .publications-section { padding: 48px 24px 0; }
-            .press-section { padding: 32px 24px 48px; }
-            .ticker-header { padding: 0 24px; }
-            .ticker-cta-wrap { padding: 20px 24px 0; }
+            .cta-section { padding: 48px 0; }
+            .publications-section { padding: 48px 0 0; }
+            .press-section { padding: 32px 0 48px; }
+            .ticker-cta-wrap { padding-top: 20px; }
         }
 
         @media (max-width: 480px) {
@@ -662,7 +627,7 @@
 
     <!-- ─── 1. DARK HERO ──────────────────────────────────────── -->
     <section class="hero on-dark">
-        <div class="hero-inner">
+        <div class="hero-inner container">
             <p class="eyebrow">Independent Journalism Atlas · Research &amp; Writing</p>
             <h1>We study what most journalism coverage ignores.</h1>
             <p class="hero-body">Building the infrastructure layer for independent journalism — and publishing what we learn alongside the researchers, funders, and institutions paying attention to the same shift.</p>
@@ -675,7 +640,7 @@
 
     <!-- ─── 2. PROJECT C TICKER ───────────────────────────────── -->
     <section class="ticker-section">
-        <div class="ticker-header">
+        <div class="ticker-header container">
             <p class="eyebrow">From Project C</p>
             <p class="ticker-intro">Project C is the flagship publication for creator-model journalism. These are the pieces that have moved the conversation.</p>
         </div>
@@ -684,7 +649,7 @@
             <div class="ticker-track" id="tickerTrack"></div>
         </div>
 
-        <div class="ticker-cta-wrap">
+        <div class="ticker-cta-wrap container">
             <a href="https://newsletter.projectc.biz/" target="_blank" rel="noopener noreferrer" class="btn-lime btn btn--primary">Subscribe to Project C →</a>
         </div>
     </section>
@@ -696,7 +661,7 @@
 
     <!-- ─── 4. PUBLICATIONS GRID (LIGHT) ─────────────────────── -->
     <section class="publications-section">
-        <div class="publications-inner">
+        <div class="publications-inner container">
             <p class="eyebrow">Publications</p>
             <h2 class="section-headline">Writing that ranges from academic to commercial.</h2>
             <p class="section-subhead">Nieman Lab, Nieman Reports, Reason, CJR, IJNet — the range of venues reflects the range of arguments we're making.</p>
@@ -706,7 +671,7 @@
 
     <!-- ─── 5. PRESS STRIP (LIGHT, continuous) ───────────────── -->
     <section class="press-section">
-        <div class="press-inner">
+        <div class="press-inner container">
             <p class="eyebrow">In the Press</p>
             <p class="press-intro">Where our work has been covered and cited.</p>
             <div class="press-chips" id="pressChips"></div>
@@ -715,7 +680,7 @@
 
     <!-- ─── 6. SPEAKING & APPEARANCES (DARK) ─────────────────── -->
     <section class="speaking-section on-dark">
-        <div class="speaking-inner">
+        <div class="speaking-inner container">
             <p class="eyebrow">On the Stage</p>
             <h2 class="section-headline">Where we show up.</h2>
             <p class="section-subhead">We speak at the conferences, fellowships, and convenings where journalism's future gets decided — and where funders, journalists, and institutions are working through the same questions we are.</p>
@@ -742,7 +707,7 @@
 
     <!-- ─── 7. CTA STRIP (DARK) ──────────────────────────────── -->
     <section class="cta-section on-dark">
-        <div class="cta-inner">
+        <div class="cta-inner container">
             <h2 class="section-headline">We built the map. Now use it.</h2>
             <p class="section-subhead"><span class="js-creator-count">{{CREATOR_COUNT}}</span> verified independent creator-journalists. Searchable by beat, platform, geography, and format. Count as of {{COUNT_AS_OF}}.</p>
             <div class="cta-buttons">

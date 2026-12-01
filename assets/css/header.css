@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
-
 /* =====================================================
    SHARED SITE HEADER — loaded on every page
    Requires variables.css to be loaded first.
@@ -15,7 +13,7 @@ body {
 /* v16.2: Chicago reverse italics. A title or emphasis inside italic text is upright (ATLAS-EDITORIAL-STYLE-v1.md § Titles of Works) */
 :is(em, i, cite) :is(em, i, cite) { font-style: normal; }
 
-/* v16.2: Source Code Pro is always upright, children included (DESIGN-TOKENS-v16.2.md § Font Tokens) */
+/* v16.2: Source Code Pro is always upright, children included (DESIGN-TOKENS-v16.3.md § Font Tokens) */
 .footer-tagline,
 .footer-tagline :is(em, i, cite),
 .footer-col-title,
@@ -25,59 +23,47 @@ body {
 .footer-legal a,
 .footer-legal a :is(em, i, cite) { font-style: normal; }
 
-/* ── Header theme (DESIGN-TOKENS-v15.md § Site Header) ──
-   The header is white or black. `assets/js/header.js` sets data-header-theme on <html>
-   (and on <nav>); WHITE is the default and the only live option.
-   Variables live on :root, not on the nav, so elements docked to the header (for example the
-   report "Jump to" sub-nav) can read the same value: custom properties only inherit downward.
-   --header-bg is THE shared variable for docked elements.
-   White values below are exactly the values the header used before this switch (no visible change). */
+/* ── Header colors (DESIGN-TOKENS-v16.3.md § Site Header) ──
+   One header, always white (the black theme and its <html> attribute are retired in v16.3). Variables live on :root, not on
+   the nav, so elements docked to the header (for example the report "Jump to" sub-nav) can read the same value.
+   --header-bg is THE shared variable for docked elements. Role variables carry literal fallbacks because header.css also
+   loads on pages that don't load variables.css. */
 :root {
-    --header-bg:               var(--white);
-    --header-border:           #ddd;
-    --header-border-scrolled:  #e5e5e5;
-    --header-fg:               var(--dark-gray);   /* nav links, hamburger, close */
+    --header-bg:               var(--white, #ffffff);
+    --header-border:           var(--color-border, #c6c6c6);
+    --header-border-scrolled:  var(--color-border, #c6c6c6);
+    --header-fg:               var(--dark-gray, #303030);   /* nav links, hamburger, close */
     --header-link-hover:       var(--color-accent-on-light, #5d7400);   /* hover, press and selected: Dark Olive on white (v15 § Nav) */
-    --header-logo-fg:          var(--black);
-    --header-badge-fg:         color-mix(in srgb, var(--color-text, #303030) 40%, transparent);
-    --header-badge-border:     color-mix(in srgb, var(--color-text, #303030) 18%, transparent);
-    --header-menu-bg:          var(--white);
-    --header-menu-border:      #eee;
-    --header-menu-fg:          var(--black);
-    --header-menu-hover-bg:    var(--light-gray);
+    --header-logo-fg:          var(--black, #000000);
+    --header-menu-bg:          var(--white, #ffffff);
+    --header-menu-border:      var(--color-border, #c6c6c6);
+    --header-menu-fg:          var(--black, #000000);
+    --header-menu-hover-bg:    var(--color-bg, #efefef);
 }
 
-/* BLACK theme: defined and ready, but UNWIRED. header.js falls back to white because
-   Atlas_logo_lockup_horizontal_wht_web.svg is not in the repo. Values follow v12 (nav text step 1,
-   border step 5, hover lime) and have not been reviewed visually. */
-:root[data-header-theme="black"] {
-    --header-bg:               var(--gray-neutral-8);
-    --header-border:           var(--gray-neutral-6);
-    --header-border-scrolled:  var(--gray-neutral-5);
-    --header-fg:               var(--gray-neutral-1);
-    --header-link-hover:       var(--color-accent, #ceff00);            /* Acid on black */
-    --header-logo-fg:          var(--gray-neutral-1);
-    --header-badge-fg:         var(--gray-neutral-3);
-    --header-badge-border:     var(--gray-neutral-5);
-    --header-menu-bg:          var(--gray-neutral-8);
-    --header-menu-border:      var(--gray-neutral-5);
-    --header-menu-fg:          var(--gray-neutral-1);
-    --header-menu-hover-bg:    var(--gray-neutral-7);
+/* ── Layout container for the shared chrome (DESIGN-TOKENS-v16.3.md § Layout Container) ──
+   Same values as .container in components.css, with literal fallbacks: header.css also loads on pages that load neither
+   variables.css nor components.css, and the header and footer must line up on every page. */
+.nav-container.container,
+.atlas-strip__in.container,
+.footer-inner.container {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--container-max, 1440px);
+    margin-inline: auto;
+    padding-inline: var(--container-pad, 48px);
 }
-/* Properties the white header leaves at browser defaults are set only for black. */
-:root[data-header-theme="black"] .nav-search {
-    background-color: var(--gray-neutral-7);
-    color: var(--gray-neutral-1);
-    border-color: var(--gray-neutral-5);
+@media (max-width: 767px) {
+    .nav-container.container,
+    .atlas-strip__in.container,
+    .footer-inner.container { padding-inline: var(--container-pad, 16px); }
 }
-:root[data-header-theme="black"] .nav-search::placeholder { color: var(--gray-neutral-3); }
-:root[data-header-theme="black"] .mobile-menu { color: var(--header-menu-fg); }
 
 /* ── Desktop nav ── */
 .top-nav {
     background-color: var(--header-bg);
     border-bottom: 1px solid var(--header-border);
-    padding: 1rem 2rem;
+    padding: 1rem 0;
     position: sticky;
     top: 0;
     z-index: 100;
@@ -87,15 +73,14 @@ body {
 }
 
 .top-nav.scrolled {
-    padding: 0.5rem 2rem;
+    padding: 0.5rem 0;
     box-shadow: 0 2px 12px rgba(0,0,0,0.08);
     border-bottom-color: var(--header-border-scrolled);
 }
 
 .nav-container {
-    max-width: 1440px;
-    margin: 0 auto;
     display: flex;
+    gap: var(--space-md, 16px);   /* v16.3 render check: a floor between the search group and the links. Without it the squeezed search box touched the first link at 1280px. 48px (tokens' 2xl) does not fit at 1280px: the last link runs 26px past the container edge */
     justify-content: space-between;
     align-items: center;
 }
@@ -141,9 +126,9 @@ body {
     max-width: 280px;
     padding: 0.625rem 1rem;
     border: 1px solid #e0e0e0;
-    border-radius: 8px;
+    border-radius: 6px;
     font-family: 'Inter', sans-serif;
-    font-size: 15px;
+    font-size: var(--text-body, 16px);
     transition: border-color 0.25s ease,
                 box-shadow 0.25s ease;
 }
@@ -164,11 +149,10 @@ body {
 .nav-link {
     color: var(--header-fg);
     text-decoration: none;
-    font-size: 15px;
+    font-size: var(--text-body, 16px);
     font-weight: 400;
     white-space: nowrap;
     transition: color 0.25s ease;
-    letter-spacing: 0.01em;
 }
 
 /* Nav states (docs/design/DESIGN-TOKENS-v15.md § Nav): rest step 6; hover and press Dark Olive (Acid on black), underlined;
@@ -202,7 +186,7 @@ body {
     border: 1px solid var(--nsb-line);
     border-radius: 6px;
     font-family: 'Inter', sans-serif;
-    font-size: 15px;
+    font-size: var(--text-button, 15px);
     font-weight: 600;
     line-height: 1.2;
     cursor: pointer;
@@ -210,11 +194,9 @@ body {
     transition: background-color 0.15s, border-color 0.15s, color 0.15s;
     flex-shrink: 0;
 }
-:root[data-header-theme="black"] .nav-search-btn { --nsb-line: var(--color-button-outline-on-dark, #909090); }
 .nav-search-btn:hover,
 .nav-search-btn:active { --nsb-bg: var(--color-accent, #ceff00); --nsb-line: var(--color-accent, #ceff00); --nsb-fg: var(--color-heading, #000000); }
 .nav-search-btn:focus-visible { outline: 2px solid var(--color-focus-on-light, #5d7400); outline-offset: 2px; }
-:root[data-header-theme="black"] .nav-search-btn:focus-visible { outline-color: var(--color-focus, #97d600); }
 .nav-search-btn:disabled,
 .nav-search-btn:disabled:hover { --nsb-bg: transparent; --nsb-fg: var(--color-muted, #909090); --nsb-line: var(--color-border, #c6c6c6); cursor: not-allowed; }
 
@@ -237,26 +219,6 @@ body {
     50% { opacity: 0.35; transform: scale(0.7); }
 }
 
-/* ── Partners nav soon badge ── */
-.nav-soon-badge {
-    display: inline-block;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 8px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--header-badge-fg);
-    border: 1px solid var(--header-badge-border);
-    border-radius: 100px;
-    padding: 1px 6px;
-    margin-left: 5px;
-    vertical-align: middle;
-    position: relative;
-    top: -1px;
-    line-height: 1.6;
-    pointer-events: none;
-}
-
 /* ── Mobile hamburger button ── */
 .mobile-menu-button {
     display: none;
@@ -266,10 +228,6 @@ body {
     cursor: pointer;
     padding: 0.5rem;
     line-height: 1;
-}
-
-.mobile-menu-button .material-symbols-outlined {
-    font-size: 28px;
 }
 
 /* ── Mobile menu overlay + drawer ── */
@@ -322,6 +280,8 @@ body {
     align-items: center;
 }
 
+.mobile-menu-header strong { color: var(--color-heading, #000000); }
+
 .mobile-menu-close {
     background: none;
     border: none;
@@ -329,10 +289,6 @@ body {
     cursor: pointer;
     padding: 0.25rem;
     line-height: 1;
-}
-
-.mobile-menu-close .material-symbols-outlined {
-    font-size: 26px;
 }
 
 .mobile-menu-links {
@@ -343,10 +299,10 @@ body {
     display: flex;
     align-items: center;
     padding: 1rem 1.5rem;
-    color: var(--header-menu-fg);
+    color: var(--color-heading, #000000);
     text-decoration: none;
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 600;
     border-left: 3px solid transparent;
     transition: all 0.2s;
     min-height: 48px;
@@ -364,9 +320,8 @@ body {
 }
 
 /* ── Shared site footer ── */
-.site-footer { background: #000; padding: 56px 40px 32px; }
-.footer-inner { max-width: 1440px; margin: 0 auto; }
-/* Grid % are of footer-top's own width (== footer-inner, up to the 1440px max-width token) —
+.site-footer { background: #000; padding: 56px 0 32px; }   /* v16.3: no side padding; .footer-inner is the container */
+/* Grid % are of footer-top's own width (== footer-inner's content width inside the container) —
    ratio ~1.4:1:1:1 (logo:Explore:About:Connect) per James's footer redesign spec, 2026-07-31.
    Gutter is 2.6% (~32px at 1440px) — nearest spacing token to the spec's computed ~28% of a
    nav column's width; open item for James to confirm exact value on staging. */
@@ -379,19 +334,20 @@ body {
    to the tallest column's height by default, so no extra height rule is needed here. */
 .site-footer .footer-brand,
 .footer-col:not(:last-child) { border-right: 1px solid rgba(255,255,255,0.15); }
-.footer-tagline { font-family: var(--font-mono); font-size: 10px; color: var(--color-text-on-dark-2, #c6c6c6); letter-spacing: 0.08em; line-height: 1.6; }
-.footer-col-title { font-family: var(--font-mono); font-size: 9px; color: var(--color-text-on-dark-2, #c6c6c6); text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: var(--space-md); }
+.footer-col-title { font-family: var(--font-mono); font-size: var(--text-label, 13px); font-weight: 500; letter-spacing: .12em; line-height: 1.4; text-transform: uppercase; color: var(--color-text-on-dark-2, #c6c6c6); margin-bottom: var(--space-md); }
+.footer-tagline   { font-family: var(--font-primary); font-size: var(--text-small, 13px); font-weight: 400; letter-spacing: normal; line-height: 1.5; color: var(--color-text-on-dark-2, #c6c6c6); }
 .footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-md); }
 /* Footer links (v15 § Links): white at rest, Acid + underline on hover and press. Typeface and size unchanged. */
 .footer-col ul li a { font-size: 13px; color: var(--color-link-on-dark, #fff); text-decoration: none; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color 0.15s; }
-.footer-col ul li a:hover,
-.footer-col ul li a:active { color: var(--color-accent, #ceff00); text-decoration-line: underline; }
-.footer-bottom { border-top: 1px solid #1f1f1f; padding-top: 20px; display: flex; justify-content: space-between; align-items: center; }
-.footer-copy { font-family: var(--font-mono); font-size: 9px; color: var(--color-text-on-dark-2, #c6c6c6); letter-spacing: 0.06em; }
+.site-footer.on-dark .footer-col ul li a:hover,
+.site-footer.on-dark .footer-col ul li a:active { color: var(--color-accent, #ceff00); text-decoration-line: underline; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.15); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; }   /* v16.3: footer-divider treatment (low-opacity white, as the column dividers) */
+.footer-copy      { font-family: var(--font-mono); font-size: var(--text-tag, 12px); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-on-dark-2, #c6c6c6); }
 .footer-legal { display: flex; gap: 16px; }
-.footer-legal a { font-family: var(--font-mono); font-size: 9px; color: var(--color-link-on-dark, #fff); letter-spacing: 0.06em; text-decoration: none; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.footer-legal a:hover,
-.footer-legal a:active { color: var(--color-accent, #ceff00); text-decoration-line: underline; }
+.footer-legal a   { font-family: var(--font-mono); font-size: var(--text-tag, 12px); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--color-link-on-dark, #fff); text-decoration: none; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.site-footer.on-dark .footer-col a:hover, .site-footer.on-dark .footer-legal a:hover,
+.site-footer.on-dark .footer-legal a:active { color: var(--color-accent, #ceff00); text-decoration: underline; }
+@media (hover: none) { .footer-col a, .footer-legal a { display: inline-block; min-height: 44px; } }
 
 /* ── Responsive ── */
 /* ── Mid widths: the hamburger ──
@@ -416,11 +372,11 @@ body {
 
 @media (max-width: 768px) {
     .top-nav {
-        padding: 0.75rem 1rem;
+        padding: 0.75rem 0;
     }
 
     .top-nav.scrolled {
-        padding: 0.5rem 1rem;
+        padding: 0.5rem 0;
     }
 
     .nav-logo-search {
@@ -436,7 +392,6 @@ body {
     }
 
     .nav-search {
-        font-size: 14px;
         padding: 0.5rem 0.75rem;
     }
 
@@ -451,7 +406,7 @@ body {
     }
 
     .site-footer {
-        padding: 40px 20px 24px;
+        padding: 40px 0 24px;
     }
 }
 
@@ -491,13 +446,10 @@ body {
     border-bottom: 1px solid var(--gray-neutral-3);
     color: var(--color-text);
     font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
-    font-size: 14px;
+    font-size: var(--text-small, 13px);
     line-height: 1.45;
 }
 .atlas-strip__in {
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 0 8px 0 2rem;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -530,6 +482,5 @@ body {
 .atlas-strip .link-instruction:focus-visible,
 .atlas-strip .atlas-strip__dismiss:focus-visible { outline: 2px solid var(--color-focus-on-light, #5d7400); outline-offset: 2px; }
 @media (max-width: 640px) {
-    .atlas-strip__in { padding-left: 16px; }
     .atlas-strip__body { gap: 2px 12px; }
 }
