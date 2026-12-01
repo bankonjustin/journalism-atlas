@@ -1,5 +1,7 @@
 # Start here — open decisions
 
+> **PLACEHOLDER LOGO IN THE FOOTER (added 2026-11-30):** `assets/images/logos/Atlas_logo_lockup_stacked_wht_web.svg` is NOT the real asset. It is a stand-in: a byte copy of the old `Journalism_Atlas_wordmark_stacked_white.svg` saved under the filename v16.3 specifies, so the footer path is correct. James needs to supply the real file and replace it. Until then the footer looks exactly as it did before v16.3.
+
 *Updated 2026-10-31 (sweep). Delete an item when it is resolved.*
 
 Design rules: DESIGN-TOKENS-v16.3.md. Open design questions for James live in docs/design/v15-session-2/JAMES-OPEN-ITEMS.md.
@@ -11,7 +13,7 @@ Design rules: DESIGN-TOKENS-v16.3.md. Open design questions for James live in do
 - **`watershed/` redefines four colours inline** (`--color-text #303036`, `--color-text-secondary #5e5e64`, `--color-text-on-dark-2` and `--color-border #c6c6cd`); `var-drift` only checks `variables.css`.
 - **`ATLAS-EDITORIAL-STYLE-v1.md`** still names v16.2 / v5.2 in six places.
 - **Footer logo** `Atlas_logo_lockup_stacked_wht_web.svg` is a stand-in copy; the real asset is James's.
-- **Pulse share card:** with the 7.10 no-clipping rule the evidence line is hidden on the W48 card (content is 1126px tall). Design decision for v17.
+- **Pulse share card:** fixed Nov 30 (gap 36px -> `--space-lg`, footer URL shortened): the W48 card is 1028px of content and carries its evidence line; the no-clipping rule stays as fallback. For v17: (a) decide whether the card's 96/38/34/26/24px sizes become a defined export scale instead of an interim allowance; (b) the clip rule ignores the 84px bottom padding, so the footer sits ~52px from the bottom edge, not 84px; consider measuring against 1080 minus padding.
 - **Farhi draft:** the in-page password gate is client-side (password visible in the source); it is not real protection.
 - **N&N report header** now follows the shared header alignment (it loads the shared `header.css`/`header.js`).
 - **v17 items** the tokens defer: category-colour beat tags, the share-card spec, a callout/quote-bar component, a dark-mode decision.
