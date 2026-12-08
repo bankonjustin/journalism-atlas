@@ -87,7 +87,7 @@ def key_items(d):
 
 # line samples, drawn like the lines on the map: (stroke, width, dasharray)
 KEY_STYLE = {"journalism": (COOL4, 2, "2 3"), "someone": (INK, 3, ""), "anyone": (OLIVE, 3, ""),
-             "platform": (ORANGE, 3, "6 4"), "dashed": (COOL6, 3, "6 4")}
+             "platform": (ORANGE, 3, ""), "dashed": (COOL6, 3, "6 4")}
 
 def key_line(kind, x1, x2, y):
     c, w, da = KEY_STYLE[kind]
@@ -249,7 +249,7 @@ def build(d, variant="static", fonts="literal"):
             z = b["zoom"]
             bx0, bx1 = X(2026.85), X(2027.3)
             o.append(f'<rect x="{bx0:.1f}" y="{y-7}" width="{bx1-bx0:.1f}" height="14" fill="none" stroke="{c}" stroke-width="1.2"/>')
-            zx0, zx1, zy0 = 150, W - 24, GRID_BOT + 28
+            zx0, zx1, zy0 = 40, W - 24, GRID_BOT + 28
             zy1 = zy0 + 100
             o.append(f'<line x1="{bx0:.1f}" y1="{y+7}" x2="{zx0}" y2="{zy0}" stroke="{c}" stroke-width="0.8" stroke-opacity="0.6"/>')
             o.append(f'<line x1="{bx1:.1f}" y1="{y+7}" x2="{zx1}" y2="{zy0}" stroke="{c}" stroke-width="0.8" stroke-opacity="0.6"/>')

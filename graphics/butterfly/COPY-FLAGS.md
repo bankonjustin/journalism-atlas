@@ -8,18 +8,18 @@ Report only. Nothing here has been changed. Justin decides each one.
   where the map was held at 700px and scrolled sideways. The v5 phone layout fits the screen and does not scroll sideways,
   so the line was dropped. No replacement text was written.
 
-## Decision for Justin: caps on map labels
+## RESOLVED (Dec. 8): caps on map labels. Decision: keep caps
 
 The root labels (ARPANET, 1969 / TCP/IP, 1983), the stub labels (AP, 1846 / SCOTUS, 1879) and the zoom header are shown in
 caps in the figure (Source Code Pro 500, Label/Tag style, per the type table). The words are unchanged, but how they look is:
 `butterfly.json` keeps the original case and the caps are applied when the SVG is built. Axis years are digits, so unaffected.
-Keep the caps, or set those labels in Inter Small, as written.
+Resolved: keep the caps. They are Source Code Pro Label/Tag style, which is all caps by rule.
 
-## Zoom panel, Dec. 10 ("Or it breaks")
+## RESOLVED (Dec. 8): zoom panel, Dec. 10 tick. Decision: relabel to "Anthropic's deadline"
 
 That is Anthropic's permissions deadline (Claude for Google Workspace), sitting in a strip of Google's dates under
 "How a rule reaches your desk." The `agent` story never mentions Anthropic or Dec. 10, so readers will read it as Google's.
-It needs a story sentence or a relabeled tick.
+Resolved: the tick's second line was changed from "Or it breaks" to "Anthropic's deadline" (Justin approved) in `copy.md` and `butterfly.json`. The `agent` story body still does not mention Dec. 10 or Anthropic.
 
 ## Essay vs. graphic (fix in the Google Doc)
 
@@ -48,7 +48,7 @@ It needs a story sentence or a relabeled tick.
 
 ## Decision for Justin: the key's color words
 
-The key now has a line sample before each entry (grey dotted, black, green, orange dashed, neutral dashed), and the words are
+The key now has a line sample before each entry (grey dotted, black, green, orange solid, neutral dashed), and the words are
 unchanged: "Grey: journalism", "Black: someone else", "Green: anyone", "Orange: a platform", "Dashed: still being written".
 The samples already show the colors, so the color names are now redundant. Chat suggested dropping them
 ("Journalism", "Someone else", "Anyone", "A platform", "Still being written"). That is a copy change, so it is not made.

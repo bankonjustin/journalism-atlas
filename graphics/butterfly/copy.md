@@ -146,7 +146,7 @@ Google posts
 Dec. 10
 
 @agent.zoom.tick2.l2
-Or it breaks
+Anthropic's deadline
 
 @agent.zoom.tick3.l1
 Feb. 1
