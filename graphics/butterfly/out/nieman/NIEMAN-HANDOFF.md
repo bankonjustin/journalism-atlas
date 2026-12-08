@@ -23,8 +23,7 @@ Graphic: Justin Bank (Built and Designed with Claude and Gemini)
 
 ## Interactive version
 
-Each branch opens its story and sources on the Atlas page, with its own link. The page goes live when Phase A ships;
-until then these links are not live yet.
+Each branch opens its story and sources on the Atlas page, with its own link.
 
 - https://journalismatlas.com/protocols/butterfly/
 - `#wire` the 1846 AP wire and the Phillips Code

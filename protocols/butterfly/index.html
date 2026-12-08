@@ -87,13 +87,13 @@
   }
   function clear() {
     document.querySelectorAll('.branch.on').forEach(function (n) { n.classList.remove('on'); });
-    document.querySelectorAll('.bf-buttons .btn').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+    document.querySelectorAll('.bf-buttons .btn').forEach(function (c) { c.classList.remove('is-selected'); c.setAttribute('aria-pressed', 'false'); });
   }
   function show(id, fromUser) {
     var s = S[id]; if (!s) return;
     clear();
     document.querySelectorAll('.branch[data-story="' + id + '"]').forEach(function (g) { g.classList.add('on'); });
-    var c = document.querySelector('.bf-buttons .btn[data-story="' + id + '"]'); if (c) c.setAttribute('aria-pressed', 'true');
+    var c = document.querySelector('.bf-buttons .btn[data-story="' + id + '"]'); if (c) { c.classList.add('is-selected'); c.setAttribute('aria-pressed', 'true'); }   // components.js mirrors .is-selected onto aria-pressed
     var links = (s.l || []).map(function (p) {
       return '<a class="link-body" href="' + esc(p[1]) + '" target="_blank" rel="noopener">' + esc(p[0]) + '</a>';
     }).join(' · ');
