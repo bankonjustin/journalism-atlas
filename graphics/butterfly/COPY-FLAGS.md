@@ -45,3 +45,12 @@ It needs a story sentence or a relabeled tick.
 - **Sources are not tied to claims.** The story panel lists each branch's sources together, not per sentence, so the 2026
   claims in `copy` (Cloudflare markdown, Time's ads) and `agent` (Google dates) can't be traced to one source link. Worth a
   check before publication.
+
+## Decision for Justin: the key's color words
+
+The key now has a line sample before each entry (grey dotted, black, green, orange dashed, neutral dashed), and the words are
+unchanged: "Grey: journalism", "Black: someone else", "Green: anyone", "Orange: a platform", "Dashed: still being written".
+The samples already show the colors, so the color names are now redundant. Chat suggested dropping them
+("Journalism", "Someone else", "Anyone", "A platform", "Still being written"). That is a copy change, so it is not made.
+Say the word and it is a change to `legend1` and `legend2` in `copy.md` plus a rebuild.
+The middle dots between entries (" · ") are not drawn; the samples separate the entries.

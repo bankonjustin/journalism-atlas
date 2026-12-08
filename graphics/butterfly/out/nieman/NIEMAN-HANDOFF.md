@@ -6,8 +6,8 @@
 
 | File | Use |
 |---|---|
-| `fig1-butterfly-v5@2x.png` | The figure for the article body. 1280 × 1858 px, shows at 640 px wide. Includes title, subtitle, legend, sources and credit. |
-| `fig1-butterfly-v5-phone@2x.png` | Optional phone version (656 × 3116 px, shows at 328 px wide), if your CMS can swap images by screen width. |
+| `fig1-butterfly-v5@2x.png` | The figure for the article body. 1280 × 1870 px, shows at 640 px wide. Includes title, subtitle, the key (under the subtitle), sources and credit. |
+| `fig1-butterfly-v5-phone@2x.png` | Optional phone version (656 × 3194 px, shows at 328 px wide), if your CMS can swap images by screen width. |
 | `fig1-butterfly-v5.svg` | Vector master. Text is live and names Inter and Source Code Pro, so it needs those fonts; use the PNG unless you can embed them. |
 | `fig1-butterfly-v5-alt.txt` | Alt text. |
 
@@ -15,7 +15,7 @@
 
 Paste the contents of `fig1-butterfly-v5-alt.txt` into the image's alt attribute:
 
-> It's protocols all the way down. Five protocols that shaped journalism, sorted by who got to write them — so far. A branching timeline rooted at ARPANET, 1969 then TCP/IP, 1983, with a short grey line running further back to AP pools the wire, 1846, Phillips Code: SCOTUS, 1879. The face: :-)  1982; 176 emoji for Japanese phones, 1999; Unicode adopts emoji, 2010. The crawler: robots.txt, 1994; The Post's first SEO editor, 2010; AI crawlers blocked, 2023. The feed, in green: RSS, 1999; Podcasts reach iTunes, 2005; Google kills Reader, 2013. The copy, in dashed green: Markdown, 2004; llms.txt, 2024 · AGENTS.md, 2025 and a question mark. The door, in orange: MCP, 2024. A zoomed panel, how a rule reaches your desk: Nov. 24, Google posts; Dec. 10, Or it breaks; Feb. 1, MCP or CLI; April 1, Metered. Grey: journalism · Black: someone else · Green: anyone · Orange: a platform. Dashed: still being written.
+> It's protocols all the way down. Five protocols that shaped journalism, sorted by who got to write them — so far. Grey: journalism · Black: someone else · Green: anyone · Orange: a platform. Dashed: still being written. A branching timeline rooted at ARPANET, 1969 then TCP/IP, 1983, with a short grey line running further back to AP pools the wire, 1846, Phillips Code: SCOTUS, 1879. The face: :-)  1982; 176 emoji for Japanese phones, 1999; Unicode adopts emoji, 2010. The crawler: robots.txt, 1994; The Post's first SEO editor, 2010; AI crawlers blocked, 2023. The feed, in green: RSS, 1999; Podcasts reach iTunes, 2005; Google kills Reader, 2013. The copy, in dashed green: Markdown, 2004; llms.txt, 2024 · AGENTS.md, 2025 and a question mark. The door, in orange: MCP, 2024. A zoomed panel, how a rule reaches your desk: Nov. 24, Google posts; Dec. 10, Or it breaks; Feb. 1, MCP or CLI; April 1, Metered.
 
 ## Caption / credit line
 

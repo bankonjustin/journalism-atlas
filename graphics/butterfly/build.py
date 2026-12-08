@@ -76,6 +76,34 @@ def split2(s, size, weight):
             best = (m, [a, b])
     return best[1] if best else None
 
+KEY_KINDS = ["journalism", "someone", "anyone", "platform", "dashed"]
+KEY_ROW = 24
+
+def key_items(d):
+    """The legend as five entries, words exactly as in copy.md: legend1 split at its ' · ' separators, then legend2."""
+    items = [p.strip() for p in d["meta"]["legend"][0].split(" · ")] + [l.strip() for l in d["meta"]["legend"][1:]]
+    assert len(items) == len(KEY_KINDS), items
+    return list(zip(KEY_KINDS, items))
+
+# line samples, drawn like the lines on the map: (stroke, width, dasharray)
+KEY_STYLE = {"journalism": (COOL4, 2, "2 3"), "someone": (INK, 3, ""), "anyone": (OLIVE, 3, ""),
+             "platform": (ORANGE, 3, "6 4"), "dashed": (COOL6, 3, "6 4")}
+
+def key_line(kind, x1, x2, y):
+    c, w, da = KEY_STYLE[kind]
+    return f'<line x1="{x1}" y1="{y}" x2="{x2}" y2="{y}" stroke="{c}" stroke-width="{w}"' + (f' stroke-dasharray="{da}"' if da else "") + '/>'
+
+def layout_key(d, maxw):
+    """Flow the key's five entries into rows: [(x, row, kind, text)], rows. Sample 24px, 8px gap, 20px between entries."""
+    out, x, row = [], 0, 0
+    for kind, t in key_items(d):
+        wd = 24 + 8 + tw(t, SMALL, 400)
+        if x and x + wd > maxw:
+            x, row = 0, row + 1
+        out.append((x, row, kind, t)); x += wd + 20
+    return out, row + 1
+
+
 def build(d, variant="static", fonts="literal"):
     m = d["meta"]
     SANS = "Inter, Helvetica, Arial, sans-serif"
@@ -102,7 +130,13 @@ def build(d, variant="static", fonts="literal"):
             sub = split2(m["subtitle"], BODY, 400)   # balance two lines, no orphan
         for i, ln in enumerate(sub):
             o.append(text(M, 78 + i * 26, ln, BODY, 400, COOL5))
-        axis_y = 78 + (len(sub) - 1) * 26 + 46
+        ky = 78 + (len(sub) - 1) * 26 + 34
+        kl, krows = layout_key(d, W - 2 * M)
+        for kx, kr, kind, t in kl:
+            cy = ky + kr * KEY_ROW
+            o.append(key_line(kind, M + kx, M + kx + 24, cy))
+            o.append(text(M + kx + 32, cy + 4.5, t, SMALL, 400, COOL6))
+        axis_y = ky + (krows - 1) * KEY_ROW + 44
     else:
         axis_y = 22
     first_row = axis_y + 64
@@ -243,9 +277,6 @@ def build(d, variant="static", fonts="literal"):
     if static:
         o.append(f'<line x1="{M}" y1="{H}" x2="{W-M}" y2="{H}" stroke="{GRID}"/>')
         ly = H + 28
-        for i, lg in enumerate(m["legend"]):
-            o.append(text(M, ly + i * 20, lg, SMALL, 400, COOL5))
-        ly += len(m["legend"]) * 20 + 10
         seen, names = set(), []
         for s_ in [d["stub"]] + d["branches"]:
             for nm, _u in s_["story"].get("l", []):
@@ -266,6 +297,7 @@ def alt_text(d):
     m, st = d["meta"], d["stub"]
     style_word = {"black": "", "green": ", in green", "green-dashed": ", in dashed green", "orange": ", in orange"}
     out = [f'{m["title"]}. {m["subtitle"]}']
+    out.extend(l if l.rstrip()[-1] in ".!?" else l + "." for l in m["legend"])   # the key comes first on the page, so it comes first here
     root = " then ".join(m.get("root", {}).get("lines", [])) or "the root"
     out.append("A branching timeline rooted at " + root + ", with a short grey line running further back to "
                + ", ".join(n["label"] for n in st["nodes"]) + ".")
@@ -281,7 +313,6 @@ def alt_text(d):
             z = b["zoom"]
             out.append("A zoomed panel, " + z["header"].split("·")[-1].strip().lower()
                        + ": " + "; ".join(f'{t["l1"]}, {t["l2"]}' for t in z["ticks"]) + ".")
-    out.extend(l if l.rstrip()[-1] in ".!?" else l + "." for l in m["legend"])   # punctuation only, so the alt text reads as sentences
     return " ".join(out)
 
 PW = 328                    # phone canvas: a 360 viewport leaves a 328 container, so 13px text is >=13px from 360 up
@@ -307,7 +338,13 @@ def build_phone(d, variant="static", fonts="literal"):
         sub = wrap(m["subtitle"], BODY, 400, PW - 32)
         for i, ln in enumerate(sub):
             o.append(text(16, y + 34 + i * 24, ln, BODY, 400, COOL5)); last = y + 34 + i * 24
-        y = last + 36
+        ky = last + 30
+        kl, krows = layout_key(d, PW - 32)
+        for kx, kr, kind, t in kl:
+            cy = ky + kr * KEY_ROW
+            o.append(key_line(kind, 16 + kx, 16 + kx + 24, cy))
+            o.append(text(16 + kx + 32, cy + 4.5, t, SMALL, 400, COOL6))
+        y = ky + (krows - 1) * KEY_ROW + 40
     else:
         y = 16
     SP = 24                                  # spine x
@@ -396,10 +433,6 @@ def build_phone(d, variant="static", fonts="literal"):
     if static:
         o.append(f'<line x1="16" y1="{H}" x2="{PW-16}" y2="{H}" stroke="{GRID}"/>')
         ly = H + 28
-        for i, lg in enumerate(m["legend"]):
-            for j, ln in enumerate(wrap(lg, SMALL, 400, PW - 32)):
-                o.append(text(16, ly, ln, SMALL, 400, COOL5)); ly += 19
-        ly += 10
         seen, names = set(), []
         for s_ in [d["stub"]] + d["branches"]:
             for nm, _u in s_["story"].get("l", []):

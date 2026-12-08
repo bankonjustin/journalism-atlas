@@ -11,7 +11,7 @@ UI words are carried over from the v4 page; the rest of the text is butterfly.js
 """
 import json, sys, re, pathlib
 from html import escape
-from build import build, build_phone, alt_text
+from build import build, build_phone, alt_text, key_items, key_line
 
 src, out_dir, page_dir = sys.argv[1:4]
 d = json.load(open(src))
@@ -47,7 +47,9 @@ for s in sections:
             seen.add(nm)
             src_links.append(f'<a class="link-body" href="{escape(url)}" target="_blank" rel="noopener">{escape(nm)}</a>')
 sources = "Sources: " + "; ".join(src_links) + "."
-legend = "".join(f"<p>{escape(l)}</p>" for l in m["legend"])
+key = "".join(
+    f'<li><svg width="24" height="12" viewBox="0 0 24 12" aria-hidden="true" focusable="false">{key_line(kind, 0, 24, 6)}</svg><span>{escape(t)}</span></li>'
+    for kind, t in key_items(d))
 
 html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -64,7 +66,10 @@ html = f"""<!DOCTYPE html>
   body {{ margin: 0; background: var(--color-surface); color: var(--color-text); font-family: var(--font-primary); font-size: var(--text-body); line-height: 1.6; }}
   .bf-page {{ padding-block: var(--space-2xl); }}
   .bf-page h1 {{ margin: 0 0 var(--space-sm); font-family: var(--font-heading); font-size: var(--text-h2); font-weight: 700; line-height: 1.25; color: var(--color-heading); }}
-  .bf-dek {{ margin: 0 0 var(--space-xl); max-width: var(--measure-text); color: var(--color-text-secondary); }}
+  .bf-dek {{ margin: 0 0 var(--space-md); max-width: var(--measure-text); color: var(--color-text-secondary); }}
+  .bf-key {{ display: flex; flex-wrap: wrap; gap: var(--space-sm) 20px; margin: 0 0 var(--space-lg); padding: 0; list-style: none; font-size: var(--text-small); font-weight: 400; line-height: 1.5; color: var(--color-text); }}
+  .bf-key li {{ display: inline-flex; align-items: center; gap: var(--space-sm); }}
+  .bf-key svg {{ display: block; flex: none; }}
   .bf {{ max-width: var(--measure-text); }}
   .bf-map svg {{ display: block; width: 100%; height: auto; }}
   .bf-map text {{ font-family: var(--font-primary); }}
@@ -79,7 +84,7 @@ html = f"""<!DOCTYPE html>
   .bf-map .branch:hover .hit, .bf-map .branch:focus-visible .hit {{ fill: rgba(206, 255, 0, 0.18); }}
   .bf-map .branch.on .hit {{ fill: rgba(206, 255, 0, 0.3); }}
   .bf-map .branch:focus-visible {{ outline: 2px solid var(--color-focus-on-light); outline-offset: 2px; }}
-  .bf-buttons {{ display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }}
+  .bf-buttons {{ scroll-margin-top: 96px; display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }}
   .bf-buttons .btn:focus-visible {{ outline: 2px solid var(--color-focus-on-light); outline-offset: 2px; }}
   .bf-story {{ margin-top: var(--space-lg); padding: var(--space-lg); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 6px; min-height: 160px; }}
   .bf-story h3 {{ margin: 0 0 var(--space-sm); font-family: var(--font-heading); font-size: var(--text-h3); font-weight: 600; line-height: 1.3; color: var(--color-heading); }}
@@ -99,6 +104,7 @@ html = f"""<!DOCTYPE html>
 <div class="container">
   <h1>{escape(m["title"])}</h1>
   <p class="bf-dek">{escape(m["subtitle"])}</p>
+  <ul class="bf-key">{key}</ul>
 
   <div class="bf">
     <div class="bf-map" id="bf-map">
@@ -119,7 +125,6 @@ html = f"""<!DOCTYPE html>
     </noscript>
 
     <div class="bf-notes">
-      {legend}
       <p class="bf-sources">{sources}</p>
       <p>{escape(m["credit"])}</p>
     </div>
@@ -140,7 +145,15 @@ html = f"""<!DOCTYPE html>
     document.querySelectorAll('.branch.on').forEach(function (n) {{ n.classList.remove('on'); }});
     document.querySelectorAll('.bf-buttons .btn').forEach(function (c) {{ c.classList.remove('is-selected'); c.setAttribute('aria-pressed', 'false'); }});
   }}
-  function show(id, fromUser) {{
+  // Bring the buttons and the story into view together when the story is off-screen (a click on a tall map, or a permalink).
+  // Aligns the buttons' top under the sticky header, so the pressed button and its story are both visible.
+  function reveal_(instant) {{
+    var r = box.getBoundingClientRect();
+    if (r.top >= 80 && r.bottom <= window.innerHeight - 8) return;
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelector('.bf-buttons').scrollIntoView({{ block: 'start', behavior: (calm || instant) ? 'auto' : 'smooth' }});
+  }}
+  function show(id, reveal) {{
     var s = S[id]; if (!s) return;
     clear();
     document.querySelectorAll('.branch[data-story="' + id + '"]').forEach(function (g) {{ g.classList.add('on'); }});
@@ -150,13 +163,7 @@ html = f"""<!DOCTYPE html>
     }}).join(' · ');
     box.innerHTML = '<h3>' + esc(s.h) + '</h3><p>' + esc(s.b) + '</p>' + (links ? '<p class="bf-src">' + links + '</p>' : '');
     if (history.replaceState) history.replaceState(null, '', '#' + id);
-    if (fromUser) {{
-      var r = box.getBoundingClientRect();
-      if (r.top < 0 || r.bottom > window.innerHeight) {{
-        var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        box.scrollIntoView({{ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }});
-      }}
-    }}
+    if (reveal) {{ reveal_(); }}
     postHeight();
   }}
   document.querySelectorAll('.branch').forEach(function (g) {{
@@ -168,11 +175,14 @@ html = f"""<!DOCTYPE html>
   document.querySelectorAll('.bf-buttons .btn').forEach(function (c) {{
     c.addEventListener('click', function () {{ show(c.getAttribute('data-story'), true); }});
   }});
-  function fromHash() {{ var h = (location.hash || '').replace('#', ''); if (h && S[h]) show(h, false); }}
-  window.addEventListener('hashchange', fromHash);
-  fromHash();
+  function fromHash(reveal) {{ var h = (location.hash || '').replace('#', ''); if (h && S[h]) show(h, reveal); }}
+  window.addEventListener('hashchange', function () {{ fromHash(true); }});
+  fromHash(false);
   window.addEventListener('resize', postHeight);
-  window.addEventListener('load', postHeight);
+  window.addEventListener('load', function () {{
+    postHeight();
+    if (S[(location.hash || '').replace('#', '')]) setTimeout(function () {{ reveal_(true); }}, 0);   // after the browser's own scroll restore
+  }});
   postHeight();
 }})();
 </script>
