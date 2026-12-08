@@ -20,6 +20,10 @@ mkdir -p dist/assets/data dist/data dist/atlas-portal
 cp ./*.html _redirects _headers robots.txt wire.json favicon.ico apple-touch-icon.png dist/
 cp -R .well-known partners lab watershed dist/
 
+# Butterfly map (Nieman prediction figure): the page and its fallback PNG only. Source lives in graphics/ (never published); any embed/ folder stays out.
+mkdir -p dist/protocols/butterfly
+cp protocols/butterfly/index.html protocols/butterfly/fig1-butterfly-v5@2x.png dist/protocols/butterfly/
+
 # Unlisted previews: page HTML only (no docx/csv/json/notes ever sit under preview/)
 mkdir -p dist/preview
 (cd preview && find . -name index.html -exec sh -c 'mkdir -p "../dist/preview/$(dirname "$1")" && cp "$1" "../dist/preview/$1"' _ {} \;)
