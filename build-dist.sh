@@ -18,7 +18,7 @@ mkdir -p dist/assets/data dist/data dist/atlas-portal
 
 # Pages and redirects
 cp ./*.html _redirects _headers robots.txt wire.json favicon.ico apple-touch-icon.png dist/
-cp -R .well-known partners lab watershed dist/
+cp -R .well-known partners watershed dist/   # lab/ is not copied: it holds only the health field finder (client work)
 
 # Butterfly map (Nieman prediction figure): the page and its fallback PNG only. Source lives in graphics/ (never published); any embed/ folder stays out.
 mkdir -p dist/protocols/butterfly
@@ -26,7 +26,9 @@ cp protocols/butterfly/index.html protocols/butterfly/fig1-butterfly-v5@2x.png d
 
 # Unlisted previews: page HTML only (no docx/csv/json/notes ever sit under preview/)
 mkdir -p dist/preview
-(cd preview && find . -name index.html -exec sh -c 'mkdir -p "../dist/preview/$(dirname "$1")" && cp "$1" "../dist/preview/$1"' _ {} \;)
+# Never published (source stays in the repo): the scoops draft (preview/draft-wm-hiq9khln/, readable text behind a client-side check)
+# and the MIF/GIH health work (preview/health-landscape-9ecdeeab/ and lab/health-field-finder/, client work: unlisted is not private).
+(cd preview && find . -name index.html ! -path './draft-wm-hiq9khln/*' ! -path './health-landscape-9ecdeeab/*' -exec sh -c 'mkdir -p "../dist/preview/$(dirname "$1")" && cp "$1" "../dist/preview/$1"' _ {} \;)
 cp atlas-portal/*.html atlas-portal/script.js dist/atlas-portal/
 
 # Nodes and Networks launch kit. This step never fails the site deploy.
