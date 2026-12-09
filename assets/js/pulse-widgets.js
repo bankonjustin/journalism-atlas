@@ -83,7 +83,7 @@
     host.className = 'pw pw--hero';
     host.innerHTML = '<p class="pw-eyebrow">' + esc(issueLine(d)) + '</p><h2 class="pw-h" id="pw-h">' + esc(head(d)) + '</h2>' +
       '<div class="pw-wrap"><div class="pw-stage" role="group" aria-labelledby="pw-h"></div>' +
-      '<div class="pw-panel" aria-live="polite"><p class="pw-hint">Select a beat to see who is publishing and what to read.</p></div>' +
+      '<div class="pw-panel" aria-live="polite"><p class="pw-hint">Hover or select a group to see its beat: creators, pieces, who published most, and one piece to read.</p></div>' +
       '<div class="pw-tip" hidden></div></div>' +
       '<a class="link-instruction pw-full" href="' + FULL + '">Full Pulse →</a>';
     var stage = host.querySelector('.pw-stage'), panel = host.querySelector('.pw-panel'), wrap = host.querySelector('.pw-wrap'), tip = host.querySelector('.pw-tip');
