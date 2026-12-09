@@ -8,7 +8,7 @@
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function a(href, text, cls) { var n = el('a', cls || 'link-instruction', text); n.href = href; return n; }
 
-  function render(host, more) {
+  function render(host, more, beatName) {
     var inn = el('div', 'rh-in');
     var grid = el('div', 'rh-grid rh-grid--3');
 
@@ -44,15 +44,21 @@
     host.className = 'rh-sec lab-footer';
     host.appendChild(inn);
     if (window.AtlasBridge) window.AtlasBridge.mount(br, true);
+    /* This week in the piece's closest Pulse beat (research.json pulse_beat). If the beat isn't in the reviewed file, the plain Pulse card stays. */
+    if (beatName && window.AtlasPulse) {
+      var pb = el('div');
+      window.AtlasPulse.mount(pb, 'beat', beatName).then(function (ok) { if (ok && c3.parentNode) c3.parentNode.replaceChild(pb, c3); });
+    }
   }
 
   function init() {
     var host = document.querySelector('[data-lab-footer]');
     if (!host) return;
     var slug = host.getAttribute('data-slug') || '';
-    if (!window.AtlasResearch) { render(host, []); return; }
+    if (!window.AtlasResearch) { render(host, [], ''); return; }
     window.AtlasResearch.load().then(function (r) {
-      render(host, window.AtlasResearch.thread(r.pieces, slug).slice(0, 2));
+      var me = null; r.pieces.forEach(function (p) { if (p.slug === slug) me = p; });
+      render(host, window.AtlasResearch.thread(r.pieces, slug).slice(0, 2), me && me.pulse_beat);
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

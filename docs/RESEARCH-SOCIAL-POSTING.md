@@ -82,6 +82,8 @@ Leave any fact you do not have as `""`. The page shows nothing for an empty fiel
 
 ### Season refresh fields (Dec 2026, additive)
 
+- `pulse_beat` (optional): the Pulse beat closest to the piece, e.g. `Local`, `Tech`, `Media/Power`. The piece's lab footer then shows "This week in [beat]" from `data/pulse-latest.json`. Leave it out if no beat fits cleanly; the footer keeps its plain Pulse link.
+
 | Field | Notes |
 |---|---|
 | `status` | `live` or `scheduled`. A `scheduled` record never renders anywhere. The file is public, so keep scheduled records opaque (id only) until the flip to `live` |

@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="/assets/css/research-hub.css">
   <style>
     body { margin: 0; font-family: var(--font-primary); background: var(--color-bg); color: var(--color-text); }
-    .wwu-lede { font-size: var(--text-body); line-height: 1.6; color: var(--color-text-secondary); max-width: 40em; margin: 0 0 32px; }
+    .wwu-lede { font-size: var(--text-body); line-height: 1.6; color: var(--color-text-secondary); max-width: 40em; margin: 0 0 24px; }
     .wwu-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
     .wwu-who { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
     .wwu-who li { font-size: var(--text-body); line-height: 1.6; max-width: 40em; }
@@ -53,7 +53,8 @@
   <section class="rh-sec" aria-labelledby="demo-h">
     <div class="rh-in">
       <h2 class="rh-h2" id="demo-h">See a demo</h2>
-      <p class="wwu-lede">What a client would see for Politics, built from the same week's data as Pulse.</p>
+      <div data-pulse-widget="beat" data-beat="Politics" hidden></div>
+      <p class="wwu-lede" id="wwu-free" hidden>This is the free view. The paid version answers your question.</p>
       <a class="link-instruction" href="/pulse.html#beat-sample">See the Politics demo →</a>
     </div>
   </section>
@@ -82,6 +83,14 @@
   </section>
 </main>
 
+<script src="/assets/js/pulse-widgets.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var w = document.querySelector('[data-pulse-widget="beat"]'), line = document.getElementById('wwu-free');
+  if (!w || !window.AtlasPulse) return;
+  window.AtlasPulse.mount(w, 'beat', w.getAttribute('data-beat')).then(function (ok) { if (ok && line) line.hidden = false; });
+});
+</script>
 <script src="/assets/js/footer.js"></script>
 </body>
 </html>

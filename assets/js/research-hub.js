@@ -237,33 +237,6 @@
     s.inn.appendChild(ul);
     return s;
   }
-  /* "This week": the latest reviewed Pulse issue. First choice /data/pulse-latest.json (written only on approval);
-     otherwise the masthead of the published pulse.html (issue number, dates, headline sentence); otherwise nothing. */
-  function thisWeek() {
-    return getJSON('/data/pulse-latest.json').then(function (d) {
-      if (!d || !d.reviewed_by || !d.issue || !d.creators || !d.pieces || !d.top_cluster || !d.top_cluster.label) throw new Error('incomplete');
-      return { dateline: 'Pulse No. ' + d.issue + (d.week_label ? ' · ' + d.week_label : ''),
-               headline: d.creators + ' creators in the Atlas published ' + d.pieces + ' pieces this week.',
-               top: d.top_cluster.label + '. ' + d.top_cluster.creators + ' independents covered it.' };
-    }).catch(function () {
-      return fetch('/pulse.html', { credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (html) {
-        var doc = new DOMParser().parseFromString(html, 'text/html');
-        var dl = doc.getElementById('masthead-dateline'), h = doc.getElementById('masthead-title');
-        var m = dl && /No\. (\d+)\s*·\s*(.+?)(?:\s*·\s*Data through.*)?$/.exec(dl.textContent.replace(/\s+/g, ' ').trim());
-        if (!m || !h || !h.textContent.trim()) return null;
-        return { dateline: 'Pulse No. ' + m[1] + ' · ' + m[2].trim(), headline: h.textContent.trim(), top: '' };
-      }).catch(function () { return null; });
-    });
-  }
-  function weekStrip(w) {
-    var s = section('', 'This week', '');
-    s.inn.appendChild(el('p', 'rh-meta', w.dateline));
-    s.inn.appendChild(el('h2', 'rh-h2', w.headline));
-    if (w.top) s.inn.appendChild(el('p', 'rh-card-b', 'Biggest story: ' + w.top));
-    var a = el('a', 'link-instruction', 'Open Pulse →'); a.href = '/pulse.html';
-    s.inn.appendChild(a);
-    return s;
-  }
   function threadIndex(research, rest) {
     var s = section('', 'All research', '');
     var groups = {};
@@ -341,7 +314,11 @@
       target.scrollIntoView();
       if (document.readyState !== 'complete') window.addEventListener('load', function () { target.scrollIntoView(); }, { once: true });
     }
-    thisWeek().then(function (w) { if (w) weekMount.appendChild(weekStrip(w).sec); });
+    /* "This week": the shared Pulse strip (assets/js/pulse-widgets.js). No reviewed file, no strip. */
+    if (window.AtlasPulse) {
+      var wk = section('', '', ''), wh = el('div'); wk.inn.appendChild(wh);
+      window.AtlasPulse.mount(wh, 'strip').then(function (ok) { if (ok) weekMount.appendChild(wk.sec); });
+    }
     if (window.AtlasResearch) window.AtlasResearch.keyNumbers(live).then(function (rows) { if (rows.length >= 3) stripMount.appendChild(findingsStrip(rows).sec); });
     var feedMount = el('div');
     mount.appendChild(feedMount);

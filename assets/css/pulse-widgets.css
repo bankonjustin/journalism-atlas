@@ -1,0 +1,75 @@
+/* Pulse widgets (assets/js/pulse-widgets.js). Field styles are the registered infographic from Pulse v2 (hero.css), scoped to .pw-*.
+   The hero widget sits on a light panel because the field is drawn for a light surface. Tokens only. */
+.pw { color: var(--color-text); font-family: var(--font-primary); }
+.pw a { text-underline-offset: 2px; }
+.pw-eyebrow, .pw-issue { font-family: var(--font-mono); font-size: var(--text-label); font-weight: 500; letter-spacing: 0.12em; line-height: 1.4; text-transform: uppercase; color: var(--color-text-secondary); margin: 0 0 8px; }
+.pw-head { font-size: var(--text-h3); font-weight: 600; line-height: 1.3; color: var(--color-heading); margin: 0 0 16px; max-width: var(--measure-text); }
+.pw-n { font-size: var(--text-small); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.pw-sub { display: block; font-family: var(--font-mono); font-size: var(--text-label); font-weight: 500; letter-spacing: 0.12em; line-height: 1.4; text-transform: uppercase; color: var(--color-text-secondary); margin: 16px 0 8px; }
+.pw-by, .pw-why { display: block; font-size: var(--text-small); line-height: 1.5; color: var(--color-text-secondary); }
+.pw-one a, .pw-list a, .pw-stories a { color: var(--color-link); text-decoration: underline; font-weight: 600; display: inline-block; min-height: 24px; }
+.pw-one a:hover, .pw-list a:hover, .pw-stories a:hover { color: var(--color-heading); }
+
+/* strip and beat: light cards */
+.pw-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 6px; padding: 20px; max-width: 760px; }
+.pw--beat { margin-bottom: 16px; }
+.pw .link-instruction { color: var(--color-link); }
+/* The hero is a dark section; these buttons live on the light panel, so they get light-surface colors */
+.pw .btn--secondary { background: transparent; color: var(--color-text); border: 1px solid var(--color-text); }
+.pw .btn--secondary:hover { background: var(--color-surface); color: var(--color-heading); }
+.pw .btn--secondary.is-selected { background: var(--color-surface-dark); border-color: var(--color-surface-dark); color: #ffffff; }
+.pw .btn--secondary:focus-visible { outline: 3px solid var(--color-focus-on-light); outline-offset: 2px; }
+.pw-stories { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
+.pw-stories li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: var(--text-body); line-height: 1.4; }
+.pw-stories li .pw-n { white-space: nowrap; }
+@media (max-width: 599px) { .pw-stories li { flex-direction: column; gap: 2px; } }
+
+/* hero: light panel */
+.pw--hero { background: var(--color-bg); border-radius: 6px; padding: 20px; color: var(--color-text); }
+.pw--hero .pw-h { font-family: var(--font-heading); font-size: var(--text-h3); font-weight: 700; line-height: 1.2; color: var(--color-heading); margin: 0 0 16px; }
+.pw-wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+.pw-stage { position: relative; width: 100%; min-width: 0; }
+.pw-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pw-cluster { cursor: pointer; transform: translate(var(--tx), var(--ty)); transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s ease-out; outline: none; }
+.pw-cluster.pw-pre { transform: translate(var(--sx), var(--sy)) scale(0.3); opacity: 0; }
+.pw-hull { fill: transparent; stroke: var(--color-border); stroke-width: 1; pointer-events: all; }
+.pw-dot { fill: var(--color-text-secondary); fill-opacity: 0.5; }
+.pw-label { font-family: var(--font-primary); font-size: var(--text-small); font-weight: 600; fill: var(--color-text); paint-order: stroke; stroke: var(--color-bg); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.pw-label.pw-count { font-family: var(--font-mono); font-size: var(--text-tag); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+.pw-cluster.is-on .pw-hull { fill: var(--color-surface-dark); stroke: var(--color-surface-dark); stroke-width: 1.5; }
+.pw-cluster.is-on .pw-dot { fill: var(--color-acid); fill-opacity: 1; }
+.pw-cluster.is-on .pw-label { fill: #ffffff; stroke: var(--color-surface-dark); }
+.pw-cluster:focus-visible .pw-hull { fill: var(--color-bg); stroke: var(--color-focus-on-light); stroke-width: 6; paint-order: stroke; }
+.pw-cluster.is-on:focus-visible .pw-hull { fill: var(--color-surface-dark); }
+.pw-tip { position: absolute; z-index: 5; pointer-events: none; background: var(--color-text); color: var(--color-bg); font-size: var(--text-small); line-height: 1.3; padding: 6px 10px; border-radius: 6px; max-width: 260px; }
+.pw-tip[hidden] { display: none; }
+.pw-panel { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 6px; padding: 20px; min-height: 120px; color: var(--color-text); font-size: var(--text-body); line-height: 1.5; }
+.pw-hint { color: var(--color-text-secondary); margin: 0; }
+.pw-phead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.pw-panel h3 { font-family: var(--font-primary); font-size: var(--text-h3); font-weight: 600; line-height: 1.3; color: var(--color-heading); margin: 0; }
+.pw-close { display: none; }
+.pw-count { font-size: var(--text-small); line-height: 1.5; font-variant-numeric: tabular-nums; color: var(--color-text); margin: 4px 0 16px; }
+.pw-one { margin: 0; }
+.pw-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 12px; }
+.pw-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pw-list li { display: grid; gap: 2px; font-size: var(--text-small); }
+.pw-more { list-style: none; margin: 12px 0 0; padding: 0; max-height: 46vh; overflow: auto; border-top: 1px solid var(--color-border); }
+.pw-more li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--color-border); font-size: var(--text-small); }
+.pw-actions { margin-top: 20px; }
+.pw-full { display: inline-block; margin-top: 16px; }
+.pw-beatlist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pw-beatlist .btn { width: 100%; justify-content: space-between; gap: 8px; }
+.pw-cluster-line { font-size: var(--text-small); color: var(--color-text-secondary); margin: 0 0 8px; }
+
+/* The hero column is about half the page, so the panel sits under the bubbles at every width (a side-by-side layout is only used where .pw--wide is set) */
+@media (min-width: 900px) { .pw--hero { padding: 24px; } .pw-panel { position: static; } }
+.pw--wide .pw-wrap { grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; }
+/* bottom sheet on narrow screens */
+@media (max-width: 899px) {
+  .pw-panel { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; max-height: 72vh; overflow: auto; border-radius: 6px 6px 0 0; padding: 20px 20px 28px;
+              box-shadow: 0 -8px 24px rgba(0,0,0,0.25); transform: translateY(105%); transition: transform 0.25s ease-out; visibility: hidden; }
+  .pw-panel.open { transform: none; visibility: visible; }
+  .pw-panel .pw-close { display: inline-flex; }
+  .pw-panel:not(.has-content) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .pw-cluster, .pw-panel { transition: none; } }

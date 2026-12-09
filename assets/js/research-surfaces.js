@@ -20,33 +20,42 @@
     if (p.external) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
     return a;
   }
+  function card(p, big) {
+    var c = el('article', 'rh-card' + (big ? ' rh-card--lead' : '')), ex = exhibit(p);
+    if (ex) { var i = el('img', 'rh-card-img'); i.src = ex.src; i.alt = ex.alt; i.decoding = 'async'; i.loading = 'lazy'; c.appendChild(i); }
+    c.appendChild(el('p', 'rh-meta', meta(p)));
+    c.appendChild(el('h3', 'rh-card-t', p.title));
+    var b = p.finding || p.dek; if (b) c.appendChild(el('p', 'rh-card-b', b));
+    var a = link(p, big ? 'btn btn--primary' : 'link-instruction'); if (a) c.appendChild(a);
+    return c;
+  }
+  /* One entry: the lead alone, full width. Two: lead and second side by side, filling the row. Three: the lead full width, the other two filling the row below. */
   function band(host, pieces) {
     var feats = window.AtlasResearch.featured(pieces, 3);
     if (!feats.length) return;
     var inn = el('div', 'rh-in');
     inn.appendChild(el('p', 'rh-eyebrow', 'Now publishing'));
-    var lead = feats[0], ex = exhibit(lead);
-    var wrap = el('div', 'rh-feat' + (ex ? ' rh-feat--img' : ''));
-    if (ex) { var i = el('img', 'rh-feat-img'); i.src = ex.src; i.alt = ex.alt; i.decoding = 'async'; wrap.appendChild(i); }
-    var t = el('div');
-    t.appendChild(el('p', 'rh-meta', meta(lead)));
-    t.appendChild(el('h2', 'rh-feat-t', lead.title));
-    var line = lead.finding || lead.dek;
-    if (line) t.appendChild(el('p', 'rh-feat-b', line));
-    var act = el('div', 'rh-feat-act'), l = link(lead, 'btn btn--primary');
-    if (l) act.appendChild(l);
-    t.appendChild(act); wrap.appendChild(t); inn.appendChild(wrap);
-    if (feats.length > 1) {
-      var grid = el('div', 'rh-grid');
-      feats.slice(1).forEach(function (p) {
-        var c = el('article', 'rh-card');
-        c.appendChild(el('p', 'rh-meta', meta(p)));
-        c.appendChild(el('h3', 'rh-card-t', p.title));
-        var b = p.finding || p.dek; if (b) c.appendChild(el('p', 'rh-card-b', b));
-        var a = link(p, 'link-instruction'); if (a) c.appendChild(a);
-        grid.appendChild(c);
-      });
-      inn.appendChild(grid);
+    if (feats.length === 2) {
+      var row = el('div', 'rh-grid rh-grid--fill');
+      row.appendChild(card(feats[0], true)); row.appendChild(card(feats[1], false));
+      inn.appendChild(row);
+    } else {
+      var lead = feats[0], ex = exhibit(lead);
+      var wrap = el('div', 'rh-feat' + (ex ? ' rh-feat--img' : ''));
+      if (ex) { var i = el('img', 'rh-feat-img'); i.src = ex.src; i.alt = ex.alt; i.decoding = 'async'; wrap.appendChild(i); }
+      var t = el('div');
+      t.appendChild(el('p', 'rh-meta', meta(lead)));
+      t.appendChild(el('h2', 'rh-feat-t', lead.title));
+      var line = lead.finding || lead.dek;
+      if (line) t.appendChild(el('p', 'rh-feat-b', line));
+      var act = el('div', 'rh-feat-act'), l = link(lead, 'btn btn--primary');
+      if (l) act.appendChild(l);
+      t.appendChild(act); wrap.appendChild(t); inn.appendChild(wrap);
+      if (feats.length > 1) {
+        var grid = el('div', 'rh-grid rh-grid--fill');
+        feats.slice(1).forEach(function (p) { grid.appendChild(card(p, false)); });
+        inn.appendChild(grid);
+      }
     }
     host.appendChild(inn); host.hidden = false;
   }

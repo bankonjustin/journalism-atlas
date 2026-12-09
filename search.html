@@ -187,6 +187,7 @@
     }
 
     /* ── PULSE WHISPER (inline in header left column) ── */
+    .search-pulse-whisper[hidden] { display: none; }
     .search-pulse-whisper {
       display: flex;
       align-items: center;
@@ -472,10 +473,10 @@
           <h1 class="search-orientation-headline"><span class="js-creator-count">{{CREATOR_COUNT}}</span> verified creator-journalists.</h1>
           <!-- COPY: liz to review -->
           <p class="search-orientation-sub">Verified creator-journalists, filterable by beat, platform, and city.</p>
-          <div class="search-pulse-whisper" id="searchPulseWhisper">
+          <div class="search-pulse-whisper" id="searchPulseWhisper" hidden>
             <span class="pulse-dot-sm"></span>
             <span class="search-pulse-text" id="searchPulseText"></span>
-            <a href="pulse.html" class="search-pulse-link link-instruction">Full intelligence →</a>
+            <a href="/pulse.html" class="search-pulse-link link-instruction">Full Pulse →</a>
           </div>
         </div>
         <div class="search-orientation-right">
@@ -656,6 +657,7 @@
 
         <!-- Main Content -->
         <main class="main-content">
+            <div id="searchBeat" hidden></div>
             <!-- Controls Bar -->
             <div class="controls-bar">
                 <div class="results-count" id="resultsCount">
@@ -840,36 +842,28 @@
           if (e.target === this) closePackModal();
         });
         // Initialize pulse whisper
-        var pulseTextEl = document.getElementById('searchPulseText');
-        if (pulseTextEl) pulseTextEl.textContent = PULSE_DATA.globalSignal;
       });
     </script>
 
     <script>
-    // ── PULSE DATA ──
-    const PULSE_DATA = {
-      weekOf: "June 23, 2026",
-      globalSignal: "This week: 17 creators on the Fed rate decision · 12 on Boeing hearings · Substack led newsletter volume",
-      beatSignals: {
-        "Power & Politics":              "This week in Politics: 17 creators on the Fed rate decision, Senate negotiations, and Boeing safety hearings",
-        "Money & Work":                  "This week in Money & Work: 12 creators on the Fed rate hold, labor data, and tech layoffs",
-        "Science, Health & Environment": "This week in Science & Health: 9 creators on climate legislation and NIH funding cuts",
-        "Culture & Media":               "This week in Culture: 8 creators on streaming consolidation and the NEA funding debate",
-        "Civic Life":                    "This week in Civic Life: 6 creators on local election infrastructure and school board fights",
-        "Social Issues":                 "This week in Social Issues: 7 creators on immigration enforcement, housing policy, and criminal justice"
-      }
-    };
+    // ── PULSE ──  Everything here reads data/pulse-latest.json through assets/js/pulse-widgets.js (reviewed issues only).
+    // The group chips that map cleanly to a Pulse beat show that beat above the results; the others show the issue's headline in the orientation line.
+    const GROUP_BEAT = { "Power & Politics": "Politics" };
 
     function updatePulseStrip(groupName) {
-      const el = document.getElementById('searchPulseText');
-      if (!el) return;
-      el.style.opacity = '0';
-      setTimeout(() => {
-        el.textContent = groupName && PULSE_DATA.beatSignals[groupName]
-          ? PULSE_DATA.beatSignals[groupName]
-          : PULSE_DATA.globalSignal;
-        el.style.opacity = '1';
-      }, 150);
+      const host = document.getElementById('searchBeat');
+      const whisper = document.getElementById('searchPulseWhisper');
+      const text = document.getElementById('searchPulseText');
+      if (!window.AtlasPulse) { window.addEventListener('load', function () { if (window.AtlasPulse) updatePulseStrip(groupName); }, { once: true }); return; }
+      window.AtlasPulse.load().then(function (d) {
+        if (!d) { if (whisper) whisper.hidden = true; return; }
+        if (text) text.textContent = 'Pulse No. ' + d.issue + ' · ' + d.week_label + ': ' + d.creators.toLocaleString('en-US') + ' creators published ' + d.pieces.toLocaleString('en-US') + ' pieces this week';
+        if (whisper) whisper.hidden = false;
+      });
+      if (host) {
+        host.hidden = true; host.textContent = ''; host.removeAttribute('data-pw-done'); host.className = '';
+        if (GROUP_BEAT[groupName]) window.AtlasPulse.mount(host, 'beat', GROUP_BEAT[groupName]);
+      }
     }
 
     // ── FIELD VIEW ──
@@ -1393,7 +1387,8 @@
     })();
     </script>
 
-    <script src="/assets/js/bridge.js" defer></script>
+    <script src="/assets/js/pulse-widgets.js" defer></script>
+<script src="/assets/js/bridge.js" defer></script>
     <script src="/assets/js/footer.js"></script>
 
 </body>
