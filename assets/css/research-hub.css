@@ -76,3 +76,40 @@
 .rh-lede { font-size: var(--text-body); line-height: 1.6; color: var(--color-text-on-dark-2); margin: 0; max-width: 40em; }
 @media (min-width: 760px) { .rh-h1 { font-size: var(--text-h1); } }
 .rh-fallback { padding: 48px 16px; }
+
+/* Season refresh (Atlas Labs index): thread headings, card thumbnail, findings strip. Tokens only; see JAMES-REVIEW. */
+.rh-thread { font-family: var(--font-mono); font-size: var(--text-label); font-weight: 500; line-height: 1.4; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-secondary); margin: 40px 0 16px; padding-top: 16px; border-top: 1px solid var(--color-border); }
+.rh-thread:first-of-type { margin-top: 0; }
+.rh-card-img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; margin: 0 0 16px; background: var(--gray-neutral-2); }
+.rh-strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 560px) { .rh-strip { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .rh-strip { grid-template-columns: repeat(3, 1fr); } }
+.rh-strip-i { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 6px; padding: 20px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.rh-strip-n { font-family: var(--font-heading); font-size: var(--text-h1); font-weight: 700; line-height: 1.2; color: var(--color-heading); margin: 0; }
+.rh-strip-l { font-size: var(--text-small); line-height: 1.5; color: var(--color-text-secondary); margin: 0; }
+.rh-strip-i .link-instruction { margin-top: auto; align-self: flex-start; }
+
+/* Season refresh (homepage): routing row cards are links; four-up grid from 1000px */
+a.rh-card--link { text-decoration: none; color: inherit; }
+a.rh-card--link .rh-card-t { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: transparent; }
+a.rh-card--link:hover .rh-card-t { text-decoration-color: currentColor; }
+@media (min-width: 1000px) { .rh-grid--4 { grid-template-columns: repeat(4, 1fr); } }
+
+/* Season refresh (piece footer, assets/js/lab-footer.js): on light, three cards */
+.lab-footer { border-top: 1px solid var(--color-border); }
+.lab-footer .rh-card-t { font-size: var(--text-h3); }
+.lab-footer-list { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.lab-footer-link { color: var(--color-link); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+
+/* Deck clear: single search box in the homepage Database section */
+.db-search { display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch; }
+.db-search .db-filter-input { flex: 1 1 240px; min-width: 0; }
+
+/* Deck clear: Data note = the same card, smaller (no image, tighter padding, H3 drops to body size) */
+.rh-card--note { padding: 16px; }
+.rh-card--note .rh-card-t { font-size: var(--text-body); font-weight: 600; }
+
+/* Deck clear: the bridge (assets/js/bridge.js). One line and one link, on light, the same on every surface */
+.bridge { border-top: 1px solid var(--color-border); }
+.bridge-line { font-family: var(--font-heading); font-size: var(--text-h3); font-weight: 600; line-height: 1.3; color: var(--color-heading); margin: 0 0 8px; }
+.bridge--inline { grid-column: 1 / -1; margin-top: 24px; padding-top: 24px; }

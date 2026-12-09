@@ -117,6 +117,34 @@ window.atlasTrack = function(eventName, params) {
     }
     var stripHtml = buildStrip();
 
+    // Deck clear: Search · Pulse · Research · About · Work with us. Nodes and Networks pages keep the previous nav (launch manifest: no edits to N&N pages).
+    var onNN = /^\/(nodes-and-networks|preview\/(nn-|nodes-and-networks))/.test(location.pathname);
+    var navDesktop = onNN ? [
+        '      <a href="/pulse.html" class="nav-link nav-link--pulse"><span class="nav-pulse-dot"></span>Pulse</a>',
+        '      <a href="/for-brands.html" class="nav-link">For Brands</a>',
+        '      <a href="/research" class="nav-link">Research &amp; Writing</a>',
+        '      <a href="/how-we-did-this.html" class="nav-link">How it works</a>',
+        '      <a href="/about-this-project.html" class="nav-link">About</a>'
+    ] : [
+        '      <a href="/search" class="nav-link">Search</a>',
+        '      <a href="/pulse.html" class="nav-link nav-link--pulse"><span class="nav-pulse-dot"></span>Pulse</a>',
+        '      <a href="/research" class="nav-link">Research</a>',
+        '      <a href="/about-this-project.html" class="nav-link">About</a>',
+        '      <a href="/work-with-us" class="nav-link">Work with us</a>'
+    ];
+    var navMobile = onNN ? [
+        '    <a href="/pulse.html" class="mobile-menu-link">Pulse</a>',
+        '    <a href="/for-brands.html" class="mobile-menu-link">For Brands</a>',
+        '    <a href="/research" class="mobile-menu-link">Research &amp; Writing</a>',
+        '    <a href="/how-we-did-this.html" class="mobile-menu-link">How it works</a>',
+        '    <a href="/about-this-project.html" class="mobile-menu-link">About</a>'
+    ] : [
+        '    <a href="/search" class="mobile-menu-link">Search</a>',
+        '    <a href="/pulse.html" class="mobile-menu-link">Pulse</a>',
+        '    <a href="/research" class="mobile-menu-link">Research</a>',
+        '    <a href="/about-this-project.html" class="mobile-menu-link">About</a>',
+        '    <a href="/work-with-us" class="mobile-menu-link">Work with us</a>'
+    ];
     var html = stripHtml + [
         '<nav class="top-nav" id="siteTopNav">',
         '  <div class="nav-container container">',
@@ -131,11 +159,7 @@ window.atlasTrack = function(eventName, params) {
         '      </div>',
         '    </div>',
         '    <div class="nav-links">',
-        '      <a href="/pulse.html" class="nav-link nav-link--pulse"><span class="nav-pulse-dot"></span>Pulse</a>',
-        '      <a href="/for-brands.html" class="nav-link">For Brands</a>',
-        '      <a href="/research" class="nav-link">Research &amp; Writing</a>',
-        '      <a href="/how-we-did-this.html" class="nav-link">How it works</a>',
-        '      <a href="/about-this-project.html" class="nav-link">About</a>',
+        navDesktop.join('\n'),
         '    </div>',
         '    <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Open menu">',
         '      <svg class="atlas-icon" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>',
@@ -151,11 +175,7 @@ window.atlasTrack = function(eventName, params) {
         '    </button>',
         '  </div>',
         '  <nav class="mobile-menu-links">',
-        '    <a href="/pulse.html" class="mobile-menu-link">Pulse</a>',
-        '    <a href="/for-brands.html" class="mobile-menu-link">For Brands</a>',
-        '    <a href="/research" class="mobile-menu-link">Research &amp; Writing</a>',
-        '    <a href="/how-we-did-this.html" class="mobile-menu-link">How it works</a>',
-        '    <a href="/about-this-project.html" class="mobile-menu-link">About</a>',
+        navMobile.join('\n'),
         '  </nav>',
         '</div>'
     ].join('\n');

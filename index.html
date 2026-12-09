@@ -112,7 +112,7 @@
 
     /* ── STAT STRIP ── */
     .stat-strip { background: #fff; border-bottom: 1px solid var(--color-border); position: relative; }
-    .stat-strip-inner { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat-strip-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
     .stat-cell { padding: 24px 28px 20px; border-right: 1px solid var(--color-border); }
     .stat-cell:first-child { padding-left: 0; }
     .stat-cell:last-child { border-right: none; }
@@ -132,7 +132,8 @@
       .stat-cell { min-width: 0; padding: 20px 16px 16px; border-bottom: 1px solid var(--color-border); }
       .stat-cell:nth-child(2n+1) { padding-left: 0; }
       .stat-cell:nth-child(2n) { border-right: none; }
-      .stat-cell:last-child { grid-column: 1 / -1; border-bottom: none; }
+      .stat-cell:last-child { border-bottom: none; }
+      .stat-cell:last-child:nth-child(odd) { grid-column: 1 / -1; }
     }
 
     /* ── FEATURED CREATORS ── */
@@ -469,6 +470,7 @@
     }
   </style>
   <link rel="stylesheet" href="/assets/css/header.css">
+  <link rel="stylesheet" href="/assets/css/research-hub.css">
 </head>
 <body>
 <script src="/assets/js/header.js"></script>
@@ -479,9 +481,9 @@
   <!-- LEFT: Copy + CTAs + Cluster Nav -->
   <div class="hero-left">
     <div>
-      <div class="hero-eyebrow-pill">About <span class="js-creator-count" data-pulse-fallback="creators">2,554</span> verified creator-journalists</div>
+      <div class="hero-eyebrow-pill"><span class="js-creator-count" data-pulse-fallback="creators">{{CREATOR_COUNT}}</span> verified creator-journalists<span data-geo-stat="countryCountLabel" hidden> · <span class="geo-num"></span> countries</span><span data-geo-stat="cityCountLabel" hidden> · <span class="geo-num"></span> cities</span> · as of {{COUNT_AS_OF}}</div>
       <h1 class="hero-headline">Independent Journalism<br>Didn't Disappear.<br>It's <em>Moving.</em></h1>
-      <p class="hero-subhead measure">The Atlas maps it—about <span class="js-creator-count" data-pulse-fallback="creators">2,554</span> verified creator-journalists, organized by beat, platform, and geography.</p>
+      <p class="hero-subhead measure">The Atlas maps it: verified creator-journalists, organized by beat, platform, and geography.</p>
     </div>
     <div>
       <div class="hero-ctas">
@@ -507,7 +509,7 @@
 
   <!-- RIGHT: Viz Canvas -->
   <div class="hero-right">
-    <span class="viz-label"><span class="js-creator-count" data-pulse-fallback="creators">2,554</span> verified creator-journalists · 9 beats</span>
+    <span class="viz-label">9 beats</span>
     <canvas id="hero-canvas"></canvas>
     <div id="cluster-panel"></div>
     <div id="hero-tooltip"></div>
@@ -517,12 +519,23 @@
       <span>◆ Podcast</span>
       <span>■ Website</span>
     </div>
-    <div class="hero-stat-badge">
-      <div class="hero-stat-badge-num js-creator-count" data-pulse-fallback="creators">2,554</div>
-      <div class="hero-stat-badge-lbl">Verified creators</div>
-    </div>
   </div>
  </div>
+</section>
+
+<!-- Now publishing: up to three featured entries from data/research.json (assets/js/research-surfaces.js). Stays hidden until it has material. -->
+<section class="rh-sec on-dark" data-now-publishing hidden data-surface="dark"></section>
+
+<!-- Three doors -->
+<section class="rh-sec" aria-labelledby="route-h">
+  <div class="rh-in">
+    <h2 class="rh-h2" id="route-h">What brings you here?</h2>
+    <div class="rh-grid rh-grid--3">
+      <a class="rh-card rh-card--link" href="/search"><h3 class="rh-card-t">Explore the map</h3><p class="rh-card-b">Find journalists by beat, platform or place.</p></a>
+      <a class="rh-card rh-card--link" href="/research"><h3 class="rh-card-t">Read the research</h3><p class="rh-card-b">Studies and data pieces, with Pulse every week.</p></a>
+      <a class="rh-card rh-card--link" href="/work-with-us"><h3 class="rh-card-t">Work with us</h3><p class="rh-card-b">Briefs, monitoring and discovery for your question.</p></a>
+    </div>
+  </div>
 </section>
 
 <div id="creator-card" class="on-dark" data-surface="dark"></div>
@@ -930,62 +943,9 @@ const FEATURED_POOL = [
  </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════════════
-     SECTION 6: PULSE MODULE
-     ══════════════════════════════════════════════════════════ -->
-<section class="pulse-section">
-  <div class="pulse-inner container">
-
-    <div class="pulse-header-row">
-      <div class="pulse-header-left">
-        <div class="pulse-live-badge">
-          <span class="pulse-dot"></span>
-          <span id="pulse-badge-date" data-pulse-fallback="date_badge">Atlas Pulse · Updated December 7, 2026</span>
-        </div>
-        <div class="pulse-headline">What the Ecosystem Is Publishing.</div>
-        <div class="pulse-sub measure">
-          <span class="js-pulse-feeds" data-pulse-fallback="feeds">1,884</span> creator feeds, monitored regularly. Summaries by beat.
-        </div>
-      </div>
-      <a href="pulse.html" class="pulse-open-btn link-instruction">Open full Pulse feed →</a>
-    </div>
-
-    <div class="pulse-grid" id="pulse-grid"></div>
-
-    <div class="pulse-free-notice">
-      <svg class="atlas-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>
-      Atlas Pulse is always free. No account required. &nbsp;
-      <a href="pulse.html" class="link-instruction">Explore the full digest →</a>
-    </div>
-
-  </div>
-</section>
 
 
-<!-- ══════════════════════════════════════════════════════════
-     STAT STRIP
-     ══════════════════════════════════════════════════════════ -->
-<div class="stat-strip" style="position:relative;">
-  <div class="stat-strip-inner container">
-    <div class="stat-cell">
-      <div class="stat-num green js-creator-count" data-pulse-fallback="creators">2,554</div>
-      <div class="stat-lbl">Verified creator-journalists, as of {{COUNT_AS_OF}}</div>
-    </div>
-    <div class="stat-cell">
-      <div class="stat-num dark">45<span class="stat-plus">+</span></div>
-      <div class="stat-lbl">Countries represented</div>
-    </div>
-    <div class="stat-cell">
-      <div class="stat-num dark">180<span class="stat-plus">+</span></div>
-      <div class="stat-lbl">Cities represented</div>
-    </div>
-    <a href="pulse.html" class="stat-cell stat-cell--linked">
-      <div class="stat-num green js-pulse-feeds" data-pulse-fallback="feeds">1,884</div>
-      <div class="stat-lbl">Creator RSS feeds</div>
-      <div class="stat-sub-link link-instruction"><span class="stat-live-dot"></span> Live via Atlas Pulse →</div>
-    </a>
-  </div>
-</div>
+
 
 <!-- ══════════════════════════════════════════════════════════
      SECTION 7: RESEARCH MODULE
@@ -1003,7 +963,7 @@ const FEATURED_POOL = [
     </div>
 
     <!-- 2×2 card grid -->
-    <div class="research-cards-grid">
+    <div class="research-cards-grid" data-home-research>
 
       <!-- Card 0: Watershed essay: newest first -->
       <a href="/watershed/" class="research-card research-card--feature-link">
@@ -1074,6 +1034,40 @@ const FEATURED_POOL = [
       </a>
 
     </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 6: PULSE MODULE
+     ══════════════════════════════════════════════════════════ -->
+<section class="pulse-section">
+  <div class="pulse-inner container">
+
+    <p class="rh-eyebrow">This week</p>
+    <div class="pulse-header-row">
+      <div class="pulse-header-left">
+        <div class="pulse-live-badge">
+          <span class="pulse-dot"></span>
+          <span id="pulse-badge-date" data-pulse-fallback="date_badge">Atlas Pulse · Updated December 7, 2026</span>
+        </div>
+        <div class="pulse-headline">What the Ecosystem Is Publishing.</div>
+        <div class="pulse-sub measure">
+          <span class="js-pulse-feeds" data-pulse-fallback="feeds">1,884</span> creator feeds, monitored regularly. Summaries by beat.
+        </div>
+      </div>
+      <a href="pulse.html" class="pulse-open-btn link-instruction">Open full Pulse feed →</a>
+    </div>
+
+    <div class="pulse-latest" data-pulse-latest hidden></div>
+
+    <div class="pulse-grid" id="pulse-grid"></div>
+
+    <div class="pulse-free-notice">
+      <svg class="atlas-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>
+      Atlas Pulse is always free. No account required. &nbsp;
+      <a href="pulse.html" class="link-instruction">Explore the full digest →</a>
+    </div>
+
   </div>
 </section>
 
@@ -1313,74 +1307,35 @@ const FEATURED_POOL = [
   <div class="db-inner container">
   <div class="db-header">
     <div>
-      <h2><span class="js-creator-count" data-pulse-fallback="creators">2,554</span> creators. Free to explore. No account required.</h2>
+      <h2>Free to explore. No account required.</h2>
     </div>
   </div>
-  <div class="db-filter-bar">
-    <select class="db-filter-select">
-      <option>All Topics</option>
-      <option>Technology</option>
-      <option>Politics &amp; Government</option>
-      <option>Climate &amp; Environment</option>
-      <option>Local News</option>
-      <option>Business &amp; Finance</option>
-      <option>Health &amp; Science</option>
-      <option>Culture &amp; Media</option>
-      <option>International</option>
-      <option>Sports</option>
-    </select>
-    <select class="db-filter-select">
-      <option>All Platforms</option>
-      <option>Newsletter</option>
-      <option>Video</option>
-      <option>Podcast</option>
-      <option>Website</option>
-    </select>
-    <select class="db-filter-select">
-      <option>All Geographies</option>
-      <option>United States</option>
-      <option>International</option>
-    </select>
-    <select class="db-filter-select">
-      <option>All Sizes</option>
-      <option>Under 10K</option>
-      <option>10K–100K</option>
-      <option>100K+</option>
-    </select>
-    <input type="text" class="db-filter-input" placeholder="Search by name…">
-  </div>
-  <div class="db-cards">
-    <div class="db-card">
-      <div class="db-card-name">Casey Newton</div>
-      <div class="db-card-pub">Platformer</div>
-      <div class="db-card-pills"><span class="db-pill platform">Newsletter</span><span class="db-pill topic">Technology</span></div>
-    </div>
-    <div class="db-card">
-      <div class="db-card-name">Emily Atkin</div>
-      <div class="db-card-pub">HEATED</div>
-      <div class="db-card-pills"><span class="db-pill platform">Newsletter</span><span class="db-pill topic">Climate &amp; Environment</span></div>
-    </div>
-    <div class="db-card">
-      <div class="db-card-name">Jessica Huseman</div>
-      <div class="db-card-pub">Votebeat</div>
-      <div class="db-card-pills"><span class="db-pill platform">Website</span><span class="db-pill topic">Politics &amp; Government</span></div>
-    </div>
-    <div class="db-card">
-      <div class="db-card-name">Eric Topol</div>
-      <div class="db-card-pub">Ground Truths</div>
-      <div class="db-card-pills"><span class="db-pill platform">Newsletter</span><span class="db-pill topic">Health &amp; Science</span></div>
-    </div>
-  </div>
-  <div class="db-cta">
-    <a href="/search" class="btn-lime-lg btn btn--primary">Explore all <span class="js-creator-count" data-pulse-fallback="creators">2,554</span> creators →</a>
-  </div>
+  <form class="db-search" action="/search" method="get" role="search">
+    <input type="text" class="db-filter-input" name="search" placeholder="Search creators, topics, places…" aria-label="Search creators, topics, places" autocomplete="off">
+    <button type="submit" class="btn-lime-lg btn btn--primary">Search →</button>
+  </form>
   </div>
 </section>
+
+<div data-bridge></div>
 
 <!-- ══════════════════════════════════════════════════════════
      SECTION 11: FOOTER
      ══════════════════════════════════════════════════════════ -->
+<script>
+/* Countries and cities: computed at build time into the published site-stats.json (scripts/geo-stats.js); cells stay hidden without them. */
+fetch('/assets/data/site-stats.json').then(function (r) { return r.json(); }).then(function (s) {
+  document.querySelectorAll('[data-geo-stat]').forEach(function (c) {
+    var v = s[c.getAttribute('data-geo-stat')];
+    if (v) { c.querySelector('.geo-num').textContent = v; c.hidden = false; }
+  });
+}).catch(function () {});
+</script>
 <script src="/assets/js/nn-gate.js" defer></script>
+<script src="/assets/js/research-data.js" defer></script>
+<script src="/assets/js/research-surfaces.js" defer></script>
+<script src="/assets/js/bridge.js" defer></script>
+<script src="/assets/js/pulse-latest.js" defer></script>
 <script src="/assets/js/footer.js"></script>
 
 <script>

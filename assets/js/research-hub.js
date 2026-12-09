@@ -170,20 +170,25 @@
     if (p.external) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
     return a;
   }
+  function exhibitOf(p) {
+    var e = p.exhibit && safeUrl(p.exhibit.src) ? p.exhibit : (p.hero_image && safeUrl(p.hero_image.src) ? p.hero_image : null);
+    return e ? { src: safeUrl(e.src), alt: e.alt || '' } : null;
+  }
   function featured(research, p) {
     var s = section('on-dark', 'Featured research', '');
-    var img = safeUrl(p.hero_image && p.hero_image.src);
-    var wrap = el('div', 'rh-feat' + (img ? ' rh-feat--img' : ''));
+    var ex = exhibitOf(p);
+    var wrap = el('div', 'rh-feat' + (ex ? ' rh-feat--img' : ''));
     wrap.id = p.slug; // anchor: /research#<slug> (the N&N report-link fallback uses #nodes-and-networks)
-    if (img) {
+    if (ex) {
       var i = el('img', 'rh-feat-img');
-      i.src = img; i.alt = p.hero_image.alt || ''; i.decoding = 'async';
+      i.src = ex.src; i.alt = ex.alt; i.decoding = 'async';
       wrap.appendChild(i);
     }
     var txt = el('div');
     txt.appendChild(el('p', 'rh-meta', pieceMeta(research, p)));
     txt.appendChild(el('h2', 'rh-feat-t', p.title));
-    if (p.dek) txt.appendChild(el('p', 'rh-feat-b', p.dek));
+    var line = p.finding || p.dek;
+    if (line) txt.appendChild(el('p', 'rh-feat-b', line));
     var act = el('div', 'rh-feat-act');
     var read = pieceLink(p, 'btn btn--primary');
     if (read) act.appendChild(read);
@@ -195,18 +200,80 @@
     return s;
   }
   function cards(research, list) {
-    var grid = el('div', 'rh-grid');
+    var grid = el('div', 'rh-grid rh-grid--3');
     list.forEach(function (p) {
-      var c = el('article', 'rh-card');
+      var c = el('article', 'rh-card' + (p.type === 'data-note' ? ' rh-card--note' : ''));
       c.id = p.slug; // anchor: /research#<slug>
+      var ex = p.type === 'data-note' ? null : exhibitOf(p);
+      if (ex) {
+        var im = el('img', 'rh-card-img');
+        im.src = ex.src; im.alt = ex.alt; im.loading = 'lazy'; im.decoding = 'async';
+        c.appendChild(im);
+      }
       c.appendChild(el('p', 'rh-meta', pieceMeta(research, p)));
       c.appendChild(el('h3', 'rh-card-t', p.title));
-      if (p.dek) c.appendChild(el('p', 'rh-card-b', p.dek));
+      var line = p.finding || p.dek;
+      if (line) c.appendChild(el('p', 'rh-card-b', line));
       var l = pieceLink(p, 'link-instruction');
       if (l) c.appendChild(l);
       grid.appendChild(c);
     });
     return grid;
+  }
+  var THREADS = ['Nodes and Networks', 'Watershed', 'Vertical Natives', 'Protocols', 'Local news', 'Bluesky'];
+  /* Findings strip: only numbers that resolve to a live stats key; fewer than three and the strip is skipped (floors rule) */
+  function findingsStrip(rows) {
+    rows = rows.slice(0, 6);
+    var s = section('', 'Findings', '');
+    var ul = el('ul', 'rh-strip');
+    rows.forEach(function (r) {
+      var li = el('li', 'rh-strip-i');
+      li.appendChild(el('p', 'rh-strip-n', r.value));
+      li.appendChild(el('p', 'rh-strip-l', r.label));
+      var l = pieceLink(r.piece, 'link-instruction');
+      if (l) li.appendChild(l);
+      ul.appendChild(li);
+    });
+    s.inn.appendChild(ul);
+    return s;
+  }
+  /* "This week": the latest reviewed Pulse issue. First choice /data/pulse-latest.json (written only on approval);
+     otherwise the masthead of the published pulse.html (issue number, dates, headline sentence); otherwise nothing. */
+  function thisWeek() {
+    return getJSON('/data/pulse-latest.json').then(function (d) {
+      if (!d || !d.reviewed_by || !d.issue || !d.creators || !d.pieces || !d.top_cluster || !d.top_cluster.label) throw new Error('incomplete');
+      return { dateline: 'Pulse No. ' + d.issue + (d.week_label ? ' · ' + d.week_label : ''),
+               headline: d.creators + ' creators in the Atlas published ' + d.pieces + ' pieces this week.',
+               top: d.top_cluster.label + '. ' + d.top_cluster.creators + ' independents covered it.' };
+    }).catch(function () {
+      return fetch('/pulse.html', { credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var dl = doc.getElementById('masthead-dateline'), h = doc.getElementById('masthead-title');
+        var m = dl && /No\. (\d+)\s*·\s*(.+?)(?:\s*·\s*Data through.*)?$/.exec(dl.textContent.replace(/\s+/g, ' ').trim());
+        if (!m || !h || !h.textContent.trim()) return null;
+        return { dateline: 'Pulse No. ' + m[1] + ' · ' + m[2].trim(), headline: h.textContent.trim(), top: '' };
+      }).catch(function () { return null; });
+    });
+  }
+  function weekStrip(w) {
+    var s = section('', 'This week', '');
+    s.inn.appendChild(el('p', 'rh-meta', w.dateline));
+    s.inn.appendChild(el('h2', 'rh-h2', w.headline));
+    if (w.top) s.inn.appendChild(el('p', 'rh-card-b', 'Biggest story: ' + w.top));
+    var a = el('a', 'link-instruction', 'Open Pulse →'); a.href = '/pulse.html';
+    s.inn.appendChild(a);
+    return s;
+  }
+  function threadIndex(research, rest) {
+    var s = section('', 'All research', '');
+    var groups = {};
+    rest.forEach(function (p) { var t = THREADS.indexOf(p.thread) > -1 ? p.thread : ''; (groups[t] = groups[t] || []).push(p); });
+    THREADS.concat(['']).forEach(function (t) {
+      if (!groups[t] || !groups[t].length) return;
+      s.inn.appendChild(el('h3', 'rh-thread', t || 'More research'));
+      s.inn.appendChild(cards(research, groups[t]));
+    });
+    return s;
   }
   function partnersBand(research, pieces) {
     var seen = {}, list = [];
@@ -245,23 +312,28 @@
   }
 
   function renderHub(mount, research, social) {
-    var pieces = (research.pieces || []).filter(function (p) { return p && p.slug && p.title; });
+    // season refresh: 'scheduled' records never render (they hold only a slug and a working label until flipped to live)
+    var pieces = (research.pieces || []).filter(function (p) { return p && p.slug && p.title && p.status !== 'scheduled'; });
     // "gate": "nn" pieces follow assets/js/nn-gate.js: hidden before the publish instant, live from then on.
     pieces = pieces.filter(function (p) { return p.gate !== 'nn' || window.ATLAS_NN_LIVE; })
       .map(function (p) { return p.gate === 'nn' ? Object.assign({}, p, { status: 'live' }) : p; });
-    var feat = pieces.filter(function (p) { return p.featured && p.status === 'live'; })[0];
-    var rest = pieces.filter(function (p) { return p !== feat; }).sort(byDateDesc);
+    pieces.sort(byDateDesc);
+    var live = pieces.filter(function (p) { return p.status === 'live'; });
+    var feat = live[0]; // newest live entry leads (pieces are sorted newest first)
+    var rest = pieces.filter(function (p) { return p !== feat; });
     var frag = document.createDocumentFragment();
     if (feat) frag.appendChild(featured(research, feat).sec);
-    if (rest.length) {
-      var s = section('on-dark', 'All research', '');
-      s.inn.appendChild(cards(research, rest));
-      frag.appendChild(s.sec);
-    }
+    var weekMount = el('div');
+    frag.appendChild(weekMount);
+    var stripMount = el('div');
+    frag.appendChild(stripMount);
+    if (rest.length) frag.appendChild(threadIndex(research, rest).sec);
+    var bridgeMount = el('div'); frag.appendChild(bridgeMount);
     var pb = partnersBand(research, pieces);
     var sb = signupBand(research);
     mount.textContent = '';
     mount.appendChild(frag);
+    if (window.AtlasBridge) window.AtlasBridge.mount(bridgeMount, false);
     // Cards render after load, so the browser's own jump to #<slug> has already missed; scroll now.
     var target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
     // On a cold load, images and fonts can still shift the layout, so scroll again once the page has loaded.
@@ -269,6 +341,8 @@
       target.scrollIntoView();
       if (document.readyState !== 'complete') window.addEventListener('load', function () { target.scrollIntoView(); }, { once: true });
     }
+    thisWeek().then(function (w) { if (w) weekMount.appendChild(weekStrip(w).sec); });
+    if (window.AtlasResearch) window.AtlasResearch.keyNumbers(live).then(function (rows) { if (rows.length >= 3) stripMount.appendChild(findingsStrip(rows).sec); });
     var feedMount = el('div');
     mount.appendChild(feedMount);
     if (pb) mount.appendChild(pb.sec);
