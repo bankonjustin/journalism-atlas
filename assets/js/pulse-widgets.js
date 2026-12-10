@@ -37,6 +37,7 @@
     var m = null; ((d.more && d.more.beats) || []).forEach(function (x) { if (x[0] === name) m = x; });
     return m ? { more: { name: m[0], creators: m[1], pieces: m[2] } } : null;
   }
+  function beatHref(b) { return b && b.slug ? FULL + '#beat-' + b.slug : FULL; }
   function issueLine(d) { return 'Pulse · No. ' + d.issue + ' · ' + d.week_label; }
   function head(d) { return fmtN(d.creators) + ' creators in the Atlas published ' + fmtN(d.pieces) + ' pieces this week.'; }
 
@@ -59,7 +60,7 @@
     host.innerHTML = '<p class="pw-issue">' + esc(issueLine(d)) + '</p>' +
       '<p class="pw-head">This week in ' + esc(name) + ': ' + plural(b.creators, 'creator', 'creators') + ', ' + plural(b.pieces, 'piece', 'pieces') + '.</p>' +
       (so ? '<p class="pw-one"><span class="pw-sub">One piece to read</span>' + ext(so.url, so.title) + '<span class="pw-by">' + esc(so.author) + ' · ' + esc(fmtD(so.date)) + '</span></p>' : '') +
-      '<a class="link-instruction" href="' + FULL + '">See ' + esc(name) + ' in Pulse →</a>';
+      '<a class="link-instruction" href="' + beatHref(f.beat) + '">See ' + esc(name) + ' in Pulse →</a>';
     return true;
   }
 
@@ -180,7 +181,7 @@
           (so ? '<h4 class="pw-sub">One piece to read</h4><p class="pw-one">' + ext(so.url, so.title) + '<span class="pw-by">' + esc(so.author) + ' · ' + esc(fmtD(so.date)) + '</span><span class="pw-why">' + esc(so.reason) + '</span></p>' : '') +
           (tabs.length ? '<div class="pw-tabs" role="group" aria-label="Lists">' + tabs.map(function (t) { return '<button type="button" class="btn btn--secondary pw-tab' + (t[0] === tab ? ' is-selected' : '') + '" data-tab="' + t[0] + '" aria-pressed="' + (t[0] === tab) + '">' + t[1] + '</button>'; }).join('') + '</div><div class="pw-body">' + tabItems(b, tab) + '</div>'
             : '<h4 class="pw-sub">Most pieces this week</h4><ol class="pw-list">' + b.top_creators.map(function (r) { return '<li><span class="pw-name">' + (r[2] ? ext(r[2], r[0]) : esc(r[0])) + '</span><span class="pw-n">' + plural(r[1], 'piece', 'pieces') + '</span></li>'; }).join('') + '</ol>') +
-          '<div class="pw-actions"><a class="link-instruction" href="' + FULL + '">See ' + esc(b.name) + ' in Pulse →</a></div>';
+          '<div class="pw-actions"><a class="link-instruction" href="' + beatHref(b) + '">See ' + esc(b.name) + ' in Pulse →</a></div>';
       } else {
         h = '<div class="pw-phead"><h3 id="pw-title" tabindex="-1">' + fmtN(d.more.beat_count) + ' more beats</h3>' + close + '</div>' +
           '<p class="pw-count">' + fmtN(d.more.creators) + ' creators sit here because the largest beat they cover is not one of the ten shown.</p>' +
@@ -239,6 +240,9 @@
     }
     d3Ready().then(function () {
       render();
+      /* Wide screens open on the first beat that has the full lens (one piece to read + tabs), so the panel is never empty. On a phone the panel is a sheet, so it stays closed until a tap. */
+      var first = -1; d.beats.forEach(function (b, i) { if (first < 0 && b.one_piece) first = i; });
+      if (first >= 0 && window.matchMedia('(min-width: 900px)').matches) openPanel(first, false);
     }, listFallback);
   }
 
@@ -252,10 +256,17 @@
     });
   }
 
+  /* No reviewed data: the hero's right half goes away and the left column takes the full width (no empty half). */
+  function soloHero(host) {
+    var col = host.closest('.hero-right'), box = host.closest('.hero-container');
+    if (col) col.hidden = true;
+    if (box) box.classList.add('hero-container--solo');
+  }
+
   function mount(host, size, beatName) {
     css();
     return load().then(function (d) {
-      if (!d) return false;
+      if (!d) { if (size === 'hero') soloHero(host); return false; }
       if (size === 'hero') hero(host, d);
       else if (size === 'strip') strip(host, d);
       else if (size === 'beat') { if (!beatBox(host, d, beatName)) return false; }
