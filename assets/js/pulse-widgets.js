@@ -55,11 +55,12 @@
   /* ── beat ── */
   function beatBox(host, d, name) {
     var f = find(d, name); if (!f) return false;
-    var b = f.beat || f.more, so = f.beat && f.beat.one_piece;
+    var b = f.beat || f.more, so = f.beat && f.beat.one_piece, fb = f.beat && f.beat.fallback_piece;
     host.className = 'pw pw--beat pw-card';
     host.innerHTML = '<p class="pw-issue">' + esc(issueLine(d)) + '</p>' +
       '<p class="pw-head">This week in ' + esc(name) + ': ' + plural(b.creators, 'creator', 'creators') + ', ' + plural(b.pieces, 'piece', 'pieces') + '.</p>' +
       (so ? '<p class="pw-one"><span class="pw-sub">One piece to read</span>' + ext(so.url, so.title) + '<span class="pw-by">' + esc(so.author) + ' · ' + esc(fmtD(so.date)) + '</span></p>' : '') +
+      (!so && fb ? '<p class="pw-one"><span class="pw-sub">' + esc(fb.label) + '</span>' + ext(fb.url, fb.title) + '<span class="pw-by">' + esc(fb.author) + ' · ' + esc(fmtD(fb.date)) + '</span></p>' : '') +
       '<a class="link-instruction" href="' + beatHref(f.beat) + '">See ' + esc(name) + ' in Pulse →</a>';
     return true;
   }
@@ -179,6 +180,7 @@
         h = '<div class="pw-phead"><h3 id="pw-title" tabindex="-1">' + esc(b.name) + '</h3>' + close + '</div>' +
           '<p class="pw-count">' + fmtN(b.creators) + ' creators who cover ' + esc(b.name) + ' published ' + fmtN(b.pieces) + ' pieces this week.</p>' +
           (so ? '<h4 class="pw-sub">One piece to read</h4><p class="pw-one">' + ext(so.url, so.title) + '<span class="pw-by">' + esc(so.author) + ' · ' + esc(fmtD(so.date)) + '</span><span class="pw-why">' + esc(so.reason) + '</span></p>' : '') +
+          (!so && b.fallback_piece ? '<h4 class="pw-sub">' + esc(b.fallback_piece.label) + '</h4><p class="pw-one">' + ext(b.fallback_piece.url, b.fallback_piece.title) + '<span class="pw-by">' + esc(b.fallback_piece.author) + ' · ' + esc(fmtD(b.fallback_piece.date)) + '</span></p>' : '') +
           (tabs.length ? '<div class="pw-tabs" role="group" aria-label="Lists">' + tabs.map(function (t) { return '<button type="button" class="btn btn--secondary pw-tab' + (t[0] === tab ? ' is-selected' : '') + '" data-tab="' + t[0] + '" aria-pressed="' + (t[0] === tab) + '">' + t[1] + '</button>'; }).join('') + '</div><div class="pw-body">' + tabItems(b, tab) + '</div>'
             : '<h4 class="pw-sub">Most pieces this week</h4><ol class="pw-list">' + b.top_creators.map(function (r) { return '<li><span class="pw-name">' + (r[2] ? ext(r[2], r[0]) : esc(r[0])) + '</span><span class="pw-n">' + plural(r[1], 'piece', 'pieces') + '</span></li>'; }).join('') + '</ol>') +
           '<div class="pw-actions"><a class="link-instruction" href="' + beatHref(b) + '">See ' + esc(b.name) + ' in Pulse →</a></div>';
