@@ -67,7 +67,7 @@ Add an object to `pieces` in `data/research.json` (copy an existing one).
 |---|---|
 | `slug` | lowercase, hyphens; also the folder name under `assets/research/` |
 | `title`, `dek` | the dek is shown on the card |
-| `type` | `essay`, `paper`, `field-brief`, `data-release`, `explainer`, `toolkit`, `map` |
+| `type` | `essay`, `paper`, `field-brief`, `data-release`, `explainer`, `toolkit`, `map`, `data-note` (a short piece between big ones; renders as the same card, smaller) |
 | `status` | `live`, `coming`, or `placeholder`. `placeholder` and `coming` show "Coming <weekday, date>" and no link, using `date` |
 | `date` | `YYYY-MM-DD` (or `YYYY-MM` if the day is unknown). Newest first |
 | `url`, `link_label`, `external` | where "Read the ..." goes; `external: true` opens a new tab |
@@ -79,6 +79,22 @@ Add an object to `pieces` in `data/research.json` (copy an existing one).
 Leave any fact you do not have as `""`. The page shows nothing for an empty field; it never fills in a placeholder.
 
 `trust-lab-interest` has no button label yet (`ctas` in `research.json`), so it renders nothing until one is written.
+
+### Season refresh fields (Dec 2026, additive)
+
+- `pulse_beat` (optional): the Pulse beat closest to the piece, e.g. `Local`, `Tech`, `Media/Power`. The piece's lab footer then shows "This week in [beat]" from `data/pulse-latest.json`. Leave it out if no beat fits cleanly; the footer keeps its plain Pulse link.
+
+| Field | Notes |
+|---|---|
+| `status` | `live` or `scheduled`. A `scheduled` record never renders anywhere. The file is public, so keep scheduled records opaque (id only) until the flip to `live` |
+| `thread` | `Nodes and Networks`, `Watershed`, `Vertical Natives`, `Protocols`, `Local news` or `Bluesky`. Groups the cards on /research; empty goes under "More research" |
+| `finding` | one line, lifted verbatim from the piece's own headline, dek or first finding. Falls back to `dek` |
+| `key_number` | `{value_key, stats_file, label}`: a key in a published stats JSON (for example `/assets/data/site-stats.json`). Fills the /research findings strip (shown only when three or more resolve). Leave it out if there is no real key |
+| `exhibit` | `{src, alt}`: the thumbnail or lead image. Falls back to `hero_image` |
+| `venue` | `Atlas`, `Project C`, or the partner's name |
+| `featured` | up to three live pieces. The newest featured piece leads /research; up to three show in the homepage "Now publishing" band |
+
+Readers: `assets/js/research-data.js` (shared; drops anything not live, sorts newest first), used by `research-surfaces.js` (homepage, /for-brands) and `lab-footer.js` (piece footers). `research-hub.js` renders /research.
 
 ## 5. Piece pages
 

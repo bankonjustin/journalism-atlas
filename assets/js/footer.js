@@ -6,6 +6,8 @@
 
 (function () {
     var email = ['hell', 'o', '@journalism', 'atlas.com'].join('');
+    // Deck clear: "Work With Us" goes to /work-with-us; Nodes and Networks pages keep the old link (no edits to N&N pages).
+    var workHref = /^\/(nodes-and-networks|preview\/(nn-|nodes-and-networks))/.test(location.pathname) ? '/for-brands' : '/work-with-us';
 
     var html = [
         '<footer class="site-footer on-dark">',
@@ -40,7 +42,7 @@
         '        <ul>',
         '          <li><a href="mailto:' + email + '">Email Us</a></li>',
         '          <li><a href="/submit">Submit a Creator</a></li>',
-        '          <li><a href="/for-brands">Work With Us</a></li>',
+        '          <li><a href="' + workHref + '">Work With Us</a></li>',
         '        </ul>',
         '      </div>',
         '    </div>',

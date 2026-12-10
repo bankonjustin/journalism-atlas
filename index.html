@@ -49,7 +49,7 @@
     .hero-container { display: grid; grid-template-columns: 52fr 48fr; column-gap: var(--space-2xl); min-height: 540px; }
     .hero-left {
       padding: 64px 0 56px;
-      display: flex; flex-direction: column; justify-content: space-between;
+      display: flex; flex-direction: column; justify-content: flex-start; gap: 0;
     }
     [data-surface="dark"] .hero-eyebrow-pill {
       font-family: var(--font-mono); font-weight: 500; font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.4; color: #ceff00; margin-bottom: 24px;
@@ -64,8 +64,16 @@
     /* ── HERO BEAT FILTERS: secondary buttons on dark (class btn btn--secondary), aria-pressed marks the selected beat ── */
     .hero-cluster-nav { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: 24px; }
 
-    /* ── HERO RIGHT / CANVAS ── */
-    .hero-right { position: relative; overflow: hidden; background: var(--color-surface-dark); min-height: 540px; }
+    /* ── HERO RIGHT ── */
+    .hero-right { position: relative; }
+    .hero-container--solo { grid-template-columns: 1fr; min-height: 0; }
+    @media (min-width: 760px) { .hero-container--solo .hero-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; } }
+    /* ── HERO: doors under the line; Pulse bubble view on the right (light panel inside the dark hero) ── */
+    .hero-doors { display: grid; gap: 12px; margin-top: 32px; max-width: 480px; }
+    .hero-doors .rh-card { padding: 16px 20px; }
+    .hero-doors .rh-card-b { margin: 0; }
+    .hero-right { overflow: visible; background: transparent; min-height: 0; padding: 32px 0; align-self: center; }
+
     .viz-label {
       position: absolute; top: 14px; left: 16px; right: 16px;
       font-family: var(--font-mono); font-weight: 500; font-size: var(--text-tag); letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.2; color: var(--color-text-on-dark-2);
@@ -112,7 +120,7 @@
 
     /* ── STAT STRIP ── */
     .stat-strip { background: #fff; border-bottom: 1px solid var(--color-border); position: relative; }
-    .stat-strip-inner { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat-strip-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
     .stat-cell { padding: 24px 28px 20px; border-right: 1px solid var(--color-border); }
     .stat-cell:first-child { padding-left: 0; }
     .stat-cell:last-child { border-right: none; }
@@ -132,7 +140,8 @@
       .stat-cell { min-width: 0; padding: 20px 16px 16px; border-bottom: 1px solid var(--color-border); }
       .stat-cell:nth-child(2n+1) { padding-left: 0; }
       .stat-cell:nth-child(2n) { border-right: none; }
-      .stat-cell:last-child { grid-column: 1 / -1; border-bottom: none; }
+      .stat-cell:last-child { border-bottom: none; }
+      .stat-cell:last-child:nth-child(odd) { grid-column: 1 / -1; }
     }
 
     /* ── FEATURED CREATORS ── */
@@ -432,7 +441,7 @@
     @media (max-width: 768px) {
       .hero-container { grid-template-columns: 1fr; }
       .hero-left { padding: 40px 0 36px; }
-      .hero-right { min-height: 380px; }
+      .hero-right { padding: 0 0 32px; }
       #cluster-panel { display: none !important; }
       #hero-tooltip { max-width: 160px; }
       .platform-legend { gap: 8px; }
@@ -469,6 +478,7 @@
     }
   </style>
   <link rel="stylesheet" href="/assets/css/header.css">
+  <link rel="stylesheet" href="/assets/css/research-hub.css">
 </head>
 <body>
 <script src="/assets/js/header.js"></script>
@@ -479,51 +489,28 @@
   <!-- LEFT: Copy + CTAs + Cluster Nav -->
   <div class="hero-left">
     <div>
-      <div class="hero-eyebrow-pill">About <span class="js-creator-count" data-pulse-fallback="creators">2,554</span> verified creator-journalists</div>
+      <div class="hero-eyebrow-pill"><span class="js-creator-count" data-pulse-fallback="creators">{{CREATOR_COUNT}}</span> verified creator-journalists<span data-geo-stat="countryCountLabel" hidden> · <span class="geo-num"></span> countries</span><span data-geo-stat="cityCountLabel" hidden> · <span class="geo-num"></span> cities</span> · as of {{COUNT_AS_OF}}</div>
       <h1 class="hero-headline">Independent Journalism<br>Didn't Disappear.<br>It's <em>Moving.</em></h1>
-      <p class="hero-subhead measure">The Atlas maps it—about <span class="js-creator-count" data-pulse-fallback="creators">2,554</span> verified creator-journalists, organized by beat, platform, and geography.</p>
+      <p class="hero-subhead measure">The Atlas maps it: verified creator-journalists, organized by beat, platform, and geography.</p>
     </div>
     <div>
-      <div class="hero-ctas">
-        <a href="/search" class="btn-acid btn btn--primary">Explore the Atlas →</a>
-        <a href="/pulse.html" class="btn-ghost-white btn btn--secondary">View Pulse →</a>
+      <div class="hero-doors">
+        <a class="rh-card rh-card--link" href="/search"><h3 class="rh-card-t">Explore the map</h3><p class="rh-card-b">Find journalists by beat, platform or place.</p></a>
+        <a class="rh-card rh-card--link" href="/research"><h3 class="rh-card-t">Read the research</h3><p class="rh-card-b">Studies and data pieces, with Pulse every week.</p></a>
+        <a class="rh-card rh-card--link" href="/work-with-us"><h3 class="rh-card-t">Work with us</h3><p class="rh-card-b">Briefs, monitoring and discovery for your question.</p></a>
       </div>
-      <p class="hero-small-note">Free to explore. No account required.</p>
-      <a href="about-this-project.html" class="hero-tertiary-link link-instruction">How we built this →</a>
-
-      <nav class="hero-cluster-nav" aria-label="Explore by beat cluster">
-        <button type="button" class="btn btn--secondary hcn-pill" aria-pressed="false" data-cluster="Politics">Politics</button>
-        <button type="button" class="btn btn--secondary hcn-pill" aria-pressed="false" data-cluster="Tech &amp; Business">Tech</button>
-        <button type="button" class="btn btn--secondary hcn-pill" aria-pressed="false" data-cluster="Culture">Culture</button>
-        <button type="button" class="btn btn--secondary hcn-pill" aria-pressed="false" data-cluster="Climate &amp; Science">Climate</button>
-        <button type="button" class="btn btn--secondary hcn-pill" aria-pressed="false" data-cluster="Health">Health</button>
-        <button type="button" class="btn btn--secondary hcn-pill" aria-pressed="false" data-cluster="Food &amp; Lifestyle">Food</button>
-        <button type="button" class="btn btn--secondary hcn-pill" aria-pressed="false" data-cluster="Local News">Local</button>
-        <button type="button" class="btn btn--secondary hcn-pill" aria-pressed="false" data-cluster="Media &amp; Power">Media</button>
-        <button type="button" class="btn btn--secondary hcn-pill" aria-pressed="false" data-cluster="World News">World</button>
-      </nav>
     </div>
   </div>
 
   <!-- RIGHT: Viz Canvas -->
   <div class="hero-right">
-    <span class="viz-label"><span class="js-creator-count" data-pulse-fallback="creators">2,554</span> verified creator-journalists · 9 beats</span>
-    <canvas id="hero-canvas"></canvas>
-    <div id="cluster-panel"></div>
-    <div id="hero-tooltip"></div>
-    <div class="platform-legend" id="platform-legend">
-      <span>● Newsletter</span>
-      <span>▲ Video</span>
-      <span>◆ Podcast</span>
-      <span>■ Website</span>
-    </div>
-    <div class="hero-stat-badge">
-      <div class="hero-stat-badge-num js-creator-count" data-pulse-fallback="creators">2,554</div>
-      <div class="hero-stat-badge-lbl">Verified creators</div>
-    </div>
+    <div data-pulse-widget="hero" hidden></div>
   </div>
  </div>
 </section>
+
+<!-- Now publishing: up to three featured entries from data/research.json (assets/js/research-surfaces.js). Stays hidden until it has material. -->
+<section class="rh-sec" data-now-publishing hidden></section>
 
 <div id="creator-card" class="on-dark" data-surface="dark"></div>
 
@@ -930,62 +917,9 @@ const FEATURED_POOL = [
  </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════════════
-     SECTION 6: PULSE MODULE
-     ══════════════════════════════════════════════════════════ -->
-<section class="pulse-section">
-  <div class="pulse-inner container">
-
-    <div class="pulse-header-row">
-      <div class="pulse-header-left">
-        <div class="pulse-live-badge">
-          <span class="pulse-dot"></span>
-          <span id="pulse-badge-date" data-pulse-fallback="date_badge">Atlas Pulse · Updated December 7, 2026</span>
-        </div>
-        <div class="pulse-headline">What the Ecosystem Is Publishing.</div>
-        <div class="pulse-sub measure">
-          <span class="js-pulse-feeds" data-pulse-fallback="feeds">1,884</span> creator feeds, monitored regularly. Summaries by beat.
-        </div>
-      </div>
-      <a href="pulse.html" class="pulse-open-btn link-instruction">Open full Pulse feed →</a>
-    </div>
-
-    <div class="pulse-grid" id="pulse-grid"></div>
-
-    <div class="pulse-free-notice">
-      <svg class="atlas-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>
-      Atlas Pulse is always free. No account required. &nbsp;
-      <a href="pulse.html" class="link-instruction">Explore the full digest →</a>
-    </div>
-
-  </div>
-</section>
 
 
-<!-- ══════════════════════════════════════════════════════════
-     STAT STRIP
-     ══════════════════════════════════════════════════════════ -->
-<div class="stat-strip" style="position:relative;">
-  <div class="stat-strip-inner container">
-    <div class="stat-cell">
-      <div class="stat-num green js-creator-count" data-pulse-fallback="creators">2,554</div>
-      <div class="stat-lbl">Verified creator-journalists, as of {{COUNT_AS_OF}}</div>
-    </div>
-    <div class="stat-cell">
-      <div class="stat-num dark">45<span class="stat-plus">+</span></div>
-      <div class="stat-lbl">Countries represented</div>
-    </div>
-    <div class="stat-cell">
-      <div class="stat-num dark">180<span class="stat-plus">+</span></div>
-      <div class="stat-lbl">Cities represented</div>
-    </div>
-    <a href="pulse.html" class="stat-cell stat-cell--linked">
-      <div class="stat-num green js-pulse-feeds" data-pulse-fallback="feeds">1,884</div>
-      <div class="stat-lbl">Creator RSS feeds</div>
-      <div class="stat-sub-link link-instruction"><span class="stat-live-dot"></span> Live via Atlas Pulse →</div>
-    </a>
-  </div>
-</div>
+
 
 <!-- ══════════════════════════════════════════════════════════
      SECTION 7: RESEARCH MODULE
@@ -1003,7 +937,7 @@ const FEATURED_POOL = [
     </div>
 
     <!-- 2×2 card grid -->
-    <div class="research-cards-grid">
+    <div class="research-cards-grid" data-home-research>
 
       <!-- Card 0: Watershed essay: newest first -->
       <a href="/watershed/" class="research-card research-card--feature-link">
@@ -1078,6 +1012,11 @@ const FEATURED_POOL = [
 </section>
 
 <!-- ══════════════════════════════════════════════════════════
+     SECTION 6: PULSE MODULE
+     ══════════════════════════════════════════════════════════ -->
+
+
+<!-- ══════════════════════════════════════════════════════════
      SECTION 8: INTELLIGENCE CLUSTER GRID
      ══════════════════════════════════════════════════════════ -->
 <div class="intel-thesis-band on-dark" data-surface="dark">
@@ -1097,7 +1036,7 @@ const FEATURED_POOL = [
   </div>
   <div class="intel-grid">
 
-    <a href="/search?search=tech" class="cluster-card">
+    <a href="/search?search=tech" class="cluster-card" data-pulse-beat="Tech">
       <div class="cluster-accent" style="background:#457b9d;"></div>
       <div class="cluster-name">Technology</div>
       <div class="cluster-count"><span class="cluster-count-n">183</span><span class="cluster-count-lbl">creators</span></div>
@@ -1118,7 +1057,7 @@ const FEATURED_POOL = [
       <span class="cluster-explore-link link-instruction">Explore cluster →</span>
     </a>
 
-    <a href="/search?group=Power+%26+Politics" class="cluster-card">
+    <a href="/search?group=Power+%26+Politics" class="cluster-card" data-pulse-beat="Politics">
       <div class="cluster-accent" style="background:#e63946;"></div>
       <div class="cluster-name">Politics &amp; Government</div>
       <div class="cluster-count"><span class="cluster-count-n">241</span><span class="cluster-count-lbl">creators</span></div>
@@ -1161,7 +1100,7 @@ const FEATURED_POOL = [
       <span class="cluster-explore-link link-instruction">Explore cluster →</span>
     </a>
 
-    <a href="/search?search=local" class="cluster-card">
+    <a href="/search?search=local" class="cluster-card" data-pulse-beat="Local">
       <div class="cluster-accent" style="background:#ffd166;"></div>
       <div class="cluster-name">Local News</div>
       <div class="cluster-count"><span class="cluster-count-n">156</span><span class="cluster-count-lbl">creators</span></div>
@@ -1243,7 +1182,7 @@ const FEATURED_POOL = [
       <span class="cluster-explore-link link-instruction">Explore cluster →</span>
     </a>
 
-    <a href="/search?search=international" class="cluster-card">
+    <a href="/search?search=international" class="cluster-card" data-pulse-beat="World">
       <div class="cluster-accent" style="background:#118ab2;"></div>
       <div class="cluster-name">International</div>
       <div class="cluster-count"><span class="cluster-count-n">72</span><span class="cluster-count-lbl">creators</span></div>
@@ -1313,74 +1252,35 @@ const FEATURED_POOL = [
   <div class="db-inner container">
   <div class="db-header">
     <div>
-      <h2><span class="js-creator-count" data-pulse-fallback="creators">2,554</span> creators. Free to explore. No account required.</h2>
+      <h2>Free to explore. No account required.</h2>
     </div>
   </div>
-  <div class="db-filter-bar">
-    <select class="db-filter-select">
-      <option>All Topics</option>
-      <option>Technology</option>
-      <option>Politics &amp; Government</option>
-      <option>Climate &amp; Environment</option>
-      <option>Local News</option>
-      <option>Business &amp; Finance</option>
-      <option>Health &amp; Science</option>
-      <option>Culture &amp; Media</option>
-      <option>International</option>
-      <option>Sports</option>
-    </select>
-    <select class="db-filter-select">
-      <option>All Platforms</option>
-      <option>Newsletter</option>
-      <option>Video</option>
-      <option>Podcast</option>
-      <option>Website</option>
-    </select>
-    <select class="db-filter-select">
-      <option>All Geographies</option>
-      <option>United States</option>
-      <option>International</option>
-    </select>
-    <select class="db-filter-select">
-      <option>All Sizes</option>
-      <option>Under 10K</option>
-      <option>10K–100K</option>
-      <option>100K+</option>
-    </select>
-    <input type="text" class="db-filter-input" placeholder="Search by name…">
-  </div>
-  <div class="db-cards">
-    <div class="db-card">
-      <div class="db-card-name">Casey Newton</div>
-      <div class="db-card-pub">Platformer</div>
-      <div class="db-card-pills"><span class="db-pill platform">Newsletter</span><span class="db-pill topic">Technology</span></div>
-    </div>
-    <div class="db-card">
-      <div class="db-card-name">Emily Atkin</div>
-      <div class="db-card-pub">HEATED</div>
-      <div class="db-card-pills"><span class="db-pill platform">Newsletter</span><span class="db-pill topic">Climate &amp; Environment</span></div>
-    </div>
-    <div class="db-card">
-      <div class="db-card-name">Jessica Huseman</div>
-      <div class="db-card-pub">Votebeat</div>
-      <div class="db-card-pills"><span class="db-pill platform">Website</span><span class="db-pill topic">Politics &amp; Government</span></div>
-    </div>
-    <div class="db-card">
-      <div class="db-card-name">Eric Topol</div>
-      <div class="db-card-pub">Ground Truths</div>
-      <div class="db-card-pills"><span class="db-pill platform">Newsletter</span><span class="db-pill topic">Health &amp; Science</span></div>
-    </div>
-  </div>
-  <div class="db-cta">
-    <a href="/search" class="btn-lime-lg btn btn--primary">Explore all <span class="js-creator-count" data-pulse-fallback="creators">2,554</span> creators →</a>
-  </div>
+  <form class="db-search" action="/search" method="get" role="search">
+    <input type="text" class="db-filter-input" name="search" placeholder="Search creators, topics, places…" aria-label="Search creators, topics, places" autocomplete="off">
+    <button type="submit" class="btn-lime-lg btn btn--primary">Search →</button>
+  </form>
   </div>
 </section>
+
+<div data-bridge></div>
 
 <!-- ══════════════════════════════════════════════════════════
      SECTION 11: FOOTER
      ══════════════════════════════════════════════════════════ -->
+<script>
+/* Countries and cities: computed at build time into the published site-stats.json (scripts/geo-stats.js); cells stay hidden without them. */
+fetch('/assets/data/site-stats.json').then(function (r) { return r.json(); }).then(function (s) {
+  document.querySelectorAll('[data-geo-stat]').forEach(function (c) {
+    var v = s[c.getAttribute('data-geo-stat')];
+    if (v) { c.querySelector('.geo-num').textContent = v; c.hidden = false; }
+  });
+}).catch(function () {});
+</script>
 <script src="/assets/js/nn-gate.js" defer></script>
+<script src="/assets/js/research-data.js" defer></script>
+<script src="/assets/js/research-surfaces.js" defer></script>
+<script src="/assets/js/bridge.js" defer></script>
+<script src="/assets/js/pulse-widgets.js" defer></script>
 <script src="/assets/js/footer.js"></script>
 
 <script>
@@ -2340,14 +2240,15 @@ window.addEventListener('DOMContentLoaded', async () => {
   document.querySelectorAll('.js-creator-count').forEach(el => { el.textContent = countStr; });
   _updateClusterCards();
 
-  viz = buildViz(
+  /* The hero canvas was replaced by the Pulse bubble view (assets/js/pulse-widgets.js); the drawer and cluster cards still use this data. */
+  viz = document.getElementById('hero-canvas') ? buildViz(
     document.getElementById('hero-canvas'),
     document.getElementById('hero-tooltip'),
     document.getElementById('cluster-panel'),
     document.getElementById('platform-legend'),
     CLUSTERS,
     allCreators
-  );
+  ) : null;
 
   /* Wire cluster nav pills */
   const pills = document.querySelectorAll('.hcn-pill');
@@ -2402,7 +2303,7 @@ window.addEventListener('DOMContentLoaded', async () => {
         if (_updatePillStates) _updatePillStates(null);
         if (viz) viz.setActiveCluster(null);
       } else {
-        viz?.closeCreatorCard();
+        if (viz) viz.closeCreatorCard();
       }
     }
   });
@@ -2412,7 +2313,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   document.addEventListener('click', e => {
     const card = document.getElementById('creator-card');
     if (!card || card.style.display === 'none') return;
-    if (!card.contains(e.target) && e.target !== canvasEl) viz.closeCreatorCard();
+    if (viz && !card.contains(e.target) && e.target !== canvasEl) viz.closeCreatorCard();
   });
 });
 
