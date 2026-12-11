@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlas Labs | Independent Journalism Atlas</title>
+  <meta name="robots" content="noindex, nofollow"> <!-- lab:noindex -->
+  <link rel="canonical" href="https://journalismatlas.com/lab/">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/research-hub.css">
+  <link rel="stylesheet" href="/assets/css/lab-page.css">
+  <link rel="stylesheet" href="/assets/css/header.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/img/favicon-v2.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<script src="/assets/js/header.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="rh"><div id="lab-root"></div>
+<noscript><section class="rh-sec"><div class="rh-in"><p class="rh-card-b">This page needs JavaScript.</p></div></section></noscript>
+</main>
+<script src="/assets/js/footer.js"></script>
+<script src="/assets/js/lab-render.js"></script>
+<script>
+fetch('/data/lab.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })
+  .then(function (d) { window.AtlasLab.render(document.getElementById('lab-root'), d, { gated: false }); })
+  .catch(function () { document.getElementById('lab-root').textContent = 'This page could not load.'; });
+</script>
+</body>
+</html>

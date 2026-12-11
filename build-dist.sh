@@ -20,6 +20,10 @@ mkdir -p dist/assets/data dist/data dist/atlas-portal
 cp ./*.html _redirects _headers robots.txt wire.json favicon.ico apple-touch-icon.png dist/
 cp -R .well-known partners watershed dist/   # lab/ is not copied: it holds only the health field finder (client work)
 
+# /lab/: only the public page and the encrypted gated page. NEVER copy lab/ wholesale (lab/health-field-finder/ is client work).
+mkdir -p dist/lab && cp lab/index.html dist/lab/
+for d in lab/brief-*/; do [ -d "$d" ] && mkdir -p "dist/$d" && cp "$d"index.html "dist/$d"; [ -f "$d"payload.enc.json ] && cp "$d"payload.enc.json "dist/$d"; done
+
 # Butterfly map (Nieman prediction figure): the page and its fallback PNG only. Source lives in graphics/ (never published); any embed/ folder stays out.
 mkdir -p dist/protocols/butterfly
 cp protocols/butterfly/index.html protocols/butterfly/fig1-butterfly-v5@2x.png dist/protocols/butterfly/
@@ -67,7 +71,7 @@ mkdir -p dist/preview/nn-launch-kit/media && cp preview/nn-launch-kit/media/teas
 
 # Data files that pages fetch
 cp assets/data/creators-data.json assets/data/bluesky-creators.json assets/data/coops-data.json assets/data/site-stats.json assets/data/stats-nodes-and-networks.json assets/data/stats-cnti-indie-info-providers.json dist/assets/data/
-cp data/chicago-pulse.json data/research.json data/social.json dist/data/
+cp data/chicago-pulse.json data/research.json data/social.json data/lab.json dist/data/
 # pulse-latest.json exists only after an approved Pulse issue (written by pulse_v2_apply.py); the homepage Pulse module reads it when present.
 [ -f data/pulse-latest.json ] && cp data/pulse-latest.json dist/data/ || true
 # Research hub: poster images and logos per piece (assets/research/<slug>/)

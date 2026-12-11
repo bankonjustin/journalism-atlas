@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlas Labs (private) | Independent Journalism Atlas</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/research-hub.css">
+  <link rel="stylesheet" href="/assets/css/lab-page.css">
+  <link rel="stylesheet" href="/assets/css/header.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/img/favicon-v2.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<script src="/assets/js/header.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="rh">
+  <section class="rh-sec" id="lab-lock-sec"><div class="rh-in">
+    <p class="rh-eyebrow">Atlas Labs</p>
+    <h1 class="lab-h1">Private version</h1>
+    <form class="lab-lock" id="lab-lock" autocomplete="off">
+      <label for="lab-pass">Passphrase</label>
+      <input id="lab-pass" type="password" autocomplete="off" required>
+      <button class="btn btn--primary" type="submit">Open</button>
+      <p class="lab-msg" id="lab-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div></section>
+  <div id="lab-root"></div>
+</main>
+<script src="/assets/js/footer.js"></script>
+<script src="/assets/js/lab-render.js"></script>
+<script>
+(function () {
+  function b64(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+  var msg = document.getElementById('lab-msg');
+  document.getElementById('lab-lock').addEventListener('submit', function (e) {
+    e.preventDefault(); msg.dataset.state = ''; msg.textContent = 'Opening…';
+    var pass = document.getElementById('lab-pass').value;
+    fetch('payload.enc.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (p) {
+      var enc = new TextEncoder();
+      return crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']).then(function (k) {
+        return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(p.salt), iterations: p.iter, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      }).then(function (key) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(p.iv) }, key, b64(p.ct)); });
+    }).then(function (buf) {
+      var d = JSON.parse(new TextDecoder().decode(buf));
+      document.getElementById('lab-lock-sec').hidden = true;
+      window.AtlasLab.render(document.getElementById('lab-root'), d.lab, { gated: true, priv: d.priv });
+      document.getElementById('lab-pass').value = '';
+    }).catch(function () { msg.dataset.state = 'error'; msg.textContent = 'That did not open. Check the passphrase and try again.'; });
+  });
+})();
+</script>
+</body>
+</html>
